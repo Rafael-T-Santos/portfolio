@@ -10,14 +10,22 @@ import Pix from './objetos/pix.astro';
 import Caloricio from './objetos/caloricio.astro';
 
 // Onde cada objeto fica no tampo (viewBox 1600x1000) e a altura do nome dele.
-const lugares: Record<string, { x: number; y: number; rotulo: number; Desenho: any }> = {
-  telinha: { x: 650, y: 505, rotulo: 308, Desenho: Telinha },
-  rabisco: { x: 985, y: 548, rotulo: 408, Desenho: Rabisco },
-  caloricio: { x: 1345, y: 590, rotulo: 360, Desenho: Caloricio },
-  'api-murder': { x: 330, y: 668, rotulo: 548, Desenho: ApiMurder },
-  terminus: { x: 715, y: 692, rotulo: 580, Desenho: Terminus },
-  pix: { x: 1075, y: 700, rotulo: 580, Desenho: Pix },
+// `cx`/`cy`: onde ele fica na mesa em pé do celular (coordenadas de `cenario-alto`).
+const lugares: Record<string, { x: number; y: number; rotulo: number; cx: number; cy: number; Desenho: any }> = {
+  telinha: { x: 650, y: 505, rotulo: 308, cx: 760, cy: 1524, Desenho: Telinha },
+  rabisco: { x: 985, y: 548, rotulo: 408, cx: 850, cy: 2220, Desenho: Rabisco },
+  caloricio: { x: 1345, y: 590, rotulo: 360, cx: 960, cy: 3351, Desenho: Caloricio },
+  'api-murder': { x: 330, y: 668, rotulo: 548, cx: 680, cy: 4033, Desenho: ApiMurder },
+  terminus: { x: 715, y: 692, rotulo: 580, cx: 790, cy: 4824, Desenho: Terminus },
+  pix: { x: 1075, y: 700, rotulo: 580, cx: 880, cy: 5620, Desenho: Pix },
 };
+
+// Celular: o mesmo viewBox, mas o SVG fica alto (proporção 1600 x ALTO) e,
+// com "xMidYMid meet", mostra de y = 500 - ALTO/2 até 500 + ALTO/2.
+// A mesa em pé é desenhada de 0 a ALTO e deslocada por TOPO.
+const ALTO = 6800;
+const TOPO = 500 - ALTO / 2;
+const ESCALA = 2.4; // os objetos ficam maiores na mesa em pé
 
 const objetos = porLocal('mesa')
   .map((p) => {
@@ -26,6 +34,16 @@ const objetos = porLocal('mesa')
     return { p, ...lugar };
   })
   .sort((a, b) => a.y - b.y); // os de trás primeiro
+
+// mesa em pé: tampo de 760 (fundo) a 5900 (frente); frente, avental, pernas, chão
+const alto = {
+  fundo: 760,
+  frente: 5900,
+  grao: Array.from({ length: 16 }, (_, i) => {
+    const y = 900 + i * 320;
+    return `M0 ${y} C400 ${y - 14} 900 ${y + 18} 1600 ${y - 4}`;
+  }),
+};
 
 const largura = (nome: string) => Math.round(nome.length * 12.6 + 44);
 const grao = [
@@ -36,7 +54,7 @@ const grao = [
   'M96 706 C400 694 820 718 1498 700',
 ];
 ---
-<section id="mesa" aria-label="A bancada: cada objeto é um projeto">
+<section id="mesa" aria-label="A bancada: cada objeto é um projeto" style={`--alto: ${ALTO}`}>
   <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Mesa com os projetos">
     <defs>
       <linearGradient id="parede" x1="0" y1="0" x2="0" y2="1">
@@ -47,6 +65,9 @@ const grao = [
       </linearGradient>
       <linearGradient id="tampo" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#8a5630" /><stop offset=".55" stop-color="#b47a46" /><stop offset="1" stop-color="#c99158" />
+      </linearGradient>
+      <linearGradient id="tampo-alto" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7a4a28" /><stop offset=".25" stop-color="#a06a3c" /><stop offset=".7" stop-color="#b47a46" /><stop offset="1" stop-color="#c99158" />
       </linearGradient>
       <linearGradient id="frente" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#7a4b27" /><stop offset="1" stop-color="#55331a" />
@@ -94,8 +115,11 @@ const grao = [
       <clipPath id="recorte-tampo"><path d="M300 430 H1300 L1530 760 H70Z" /></clipPath>
       <filter id="desfoque" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" /></filter>
       <filter id="desfoque-forte" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14" /></filter>
+      <clipPath id="recorte-tampo-alto"><path d={`M200 ${alto.fundo} H1400 L1560 ${alto.frente} H40Z`} /></clipPath>
     </defs>
 
+    <!-- tela larga: a mesa vista de frente -->
+    <g class="cenario-largo">
     <!-- sala: parede e chão vão além do viewBox para preencher telas de outra proporção -->
     <rect x="-1600" y="-1000" width="4800" height="1832" fill="url(#parede)" />
     <rect x="-1600" y="-1000" width="4800" height="1832" fill="url(#listras)" />
@@ -219,7 +243,7 @@ const grao = [
     </g>
 
     <!-- luminária -->
-    <g aria-hidden="true">
+    <g id="luminaria" aria-hidden="true">
       <ellipse cx="372" cy="512" rx="70" ry="16" fill="#1a0e06" opacity=".5" filter="url(#desfoque)" />
       <ellipse cx="364" cy="502" rx="58" ry="15" fill="#18181c" />
       <ellipse cx="364" cy="496" rx="54" ry="13" fill="#2c2d34" />
@@ -239,11 +263,67 @@ const grao = [
       <path d="M434 222 L470 206" stroke="#f19a74" stroke-width="3" opacity=".7" />
     </g>
 
+    </g>
+
+    <!-- celular: a mesa em pé, comprida, vista de cima e de frente -->
+    <g class="cenario-alto" aria-hidden="true" transform={`translate(0 ${TOPO})`}>
+      <!-- parede atrás e embaixo da mesa, chão no fim -->
+      <rect x="-200" y="-200" width="2000" height="6500" fill="url(#parede)" />
+      <rect x="-200" y="-200" width="2000" height="6500" fill="url(#listras)" />
+      <ellipse cx="1180" cy="420" rx="700" ry="420" fill="url(#luz-parede)" />
+      <rect x="-200" y="6300" width="2000" height="700" fill="url(#chao)" />
+      <g stroke="#1a110b" stroke-width="2" opacity=".6">
+        <path d="M-200 6400 H1800 M-200 6520 H1800 M-200 6660 H1800" />
+        <path d="M300 6300 v100 M900 6300 v100 M1400 6300 v100 M600 6400 v120 M1150 6400 v120 M200 6520 v140 M800 6520 v140 M1300 6520 v140" />
+      </g>
+      <rect x="-200" y="6284" width="2000" height="18" fill="#1a222c" />
+      <path d="M-200 6284 H1800" stroke="#4b5b6d" stroke-width="2" />
+
+      <!-- sombras da mesa na parede e no chão -->
+      <rect x="180" y={alto.fundo - 40} width="1240" height="44" fill="url(#sombra-parede)" />
+      <path d="M60 6330 H1540 L1580 6520 H20Z" fill="#000" opacity=".45" filter="url(#desfoque-forte)" />
+
+      <!-- pernas de trás, avental, pernas da frente -->
+      <path d="M210 5990 h40 l-3 300 h-34z M1350 5990 h40 l-3 300 h-34z" fill="#3a2212" />
+      <rect x="70" y="5986" width="1460" height="226" fill="#4a2c16" />
+      <path d="M70 6210 H1530" stroke="#2c180b" stroke-width="4" />
+      <path d="M50 5990 H150 L140 6560 H62Z" fill="url(#perna)" />
+      <path d="M1450 5990 H1550 L1538 6560 H1460Z" fill="url(#perna)" />
+      <ellipse cx="100" cy="6564" rx="64" ry="12" fill="#000" opacity=".4" />
+      <ellipse cx="1500" cy="6564" rx="64" ry="12" fill="#000" opacity=".4" />
+
+      <!-- tampo, em perspectiva: estreito no fundo, largo na frente -->
+      <path d={`M200 ${alto.fundo} H1400 L1560 ${alto.frente} H40Z`} fill="url(#tampo-alto)" />
+      <g clip-path="url(#recorte-tampo-alto)" fill="none" stroke="#6b3f1f" stroke-width="3" opacity=".3">
+        {alto.grao.map((d) => <path d={d} />)}
+      </g>
+      <ellipse cx="820" cy="1300" rx="820" ry="700" fill="url(#luz-mesa)" />
+      <path d={`M200 ${alto.fundo} H1400`} stroke="#5c3719" stroke-width="5" />
+      <path d={`M40 ${alto.frente} H1560 V5990 H40Z`} fill="url(#frente)" />
+      <path d={`M40 ${alto.frente} H1560`} stroke="#e3ab74" stroke-width="5" />
+      <path d="M40 5990 H1560" stroke="#3a2210" stroke-width="3" />
+
+      <!-- miudezas -->
+      <use href="#luminaria" transform="translate(1992 80) scale(-1.9 1.9)" />
+      <g transform={`translate(1230 ${alto.frente - 260}) ${plano(1230, 700, 18)} scale(1.8)`}>
+        <rect x="-44" y="-44" width="88" height="88" fill="#1a0e06" opacity=".35" transform="translate(5 6)" />
+        <rect x="-44" y="-44" width="88" height="88" fill="#e6c94c" />
+        <rect x="-44" y="-48" width="88" height="88" fill="#ffe36e" />
+        <path d="M-30 -24 h56 M-30 -6 h44 M-30 12 h50" stroke="#b39a2e" stroke-width="4" />
+      </g>
+    </g>
+
     <!-- projetos -->
-    {objetos.map(({ p, x, y, rotulo, Desenho }) => {
+    {objetos.map(({ p, x, y, rotulo, cx, cy, Desenho }) => {
       const w = largura(p.nome);
       return (
-        <a class="obj" href={`#${p.id}`} data-projeto={p.id} aria-label={p.nome}>
+        <a
+          class="obj"
+          href={`#${p.id}`}
+          data-projeto={p.id}
+          aria-label={p.nome}
+          style={`--x: ${x}; --y: ${y}; --rotulo: ${rotulo}; --cx: ${cx}; --cy: ${cy + TOPO}; --escala: ${ESCALA}`}
+        >
           <g transform={`translate(${x} ${y})`}><g class="sombra"><Desenho parte="sombra" x={x} y={y} /></g></g>
           <g class="peca"><g transform={`translate(${x} ${y})`}><Desenho parte="peca" x={x} y={y} /></g></g>
           <g class="nome" aria-hidden="true" transform={`translate(${x} ${rotulo})`}>

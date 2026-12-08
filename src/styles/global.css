@@ -409,6 +409,67 @@ body {
   background: #fbe3ae;
 }
 
+/* ---------- celular: a mesa em pé ---------- */
+
+.cenario-alto {
+  display: none;
+}
+
+@media (max-width: 699px) {
+  .cenario-largo {
+    display: none;
+  }
+
+  .cenario-alto {
+    display: inline;
+  }
+
+  /* o que passar do desenho (gaveta aberta) continua no chão */
+  .cena {
+    padding-bottom: 32px;
+    background: #22170f;
+  }
+
+  .cabecalho {
+    max-width: min(30ch, 66%);
+  }
+
+  /* SVG alto: mostra o viewBox 1600 x --alto (ver TOPO em Mesa.astro) */
+  #mesa svg {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1600 / var(--alto);
+  }
+
+  /* cada objeto sai do seu lugar na mesa larga e vai para (--cx, --cy), maior */
+  .obj {
+    transform: translate(calc(var(--cx) * 1px), calc(var(--cy) * 1px)) scale(var(--escala))
+      translate(calc(var(--x) * -1px), calc(var(--y) * -1px));
+  }
+
+  /* sem hover no toque: o nome fica sempre à vista, um pouco maior */
+  .obj .nome {
+    opacity: 1;
+    transform: translate(calc(var(--x) * 1px), calc(var(--rotulo) * 1px)) scale(1.4);
+  }
+
+  /* a gaveta entra no fluxo e sobe até o avental da mesa em pé:
+     o avental começa em y=5998 de 6800 (ALTO), no viewBox de 1600 de largura */
+  #gaveta {
+    position: relative;
+    top: auto;
+    left: auto;
+    translate: none;
+    width: auto;
+    min-width: 0;
+    margin: calc(-802 / 1600 * 100cqw) 12px 0;
+  }
+
+  .gaveta-dentro a {
+    min-height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .obj .peca,
   .obj .sombra,
