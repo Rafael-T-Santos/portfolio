@@ -1,0 +1,9 @@
+{
+  "id": "terminus",
+  "nome": "Terminus",
+  "descricao": "App Android que trava um tablet em um único aplicativo, para sala de aula, totem de atendimento ou cardápio. A equipe entra num painel protegido por PIN para trocar o Wi-Fi ou fazer manutenção.",
+  "local": "mesa",
+  "ordem": 4,
+  "privado": true,
+  "midia": []
+}

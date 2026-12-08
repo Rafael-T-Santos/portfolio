@@ -1,0 +1,19 @@
+---
+import { carregarProjetos } from '../lib/projetos';
+
+const projetos = carregarProjetos();
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A bancada · Rafael Toshiba</title>
+  </head>
+  <body>
+    <h1>A bancada</h1>
+    <ul>
+      {projetos.map((p) => <li>{p.nome}</li>)}
+    </ul>
+  </body>
+</html>

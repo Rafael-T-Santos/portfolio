@@ -1,0 +1,9 @@
+{
+  "id": "catalogo-pessoal",
+  "nome": "Catálogo pessoal",
+  "descricao": "App para catalogar cabos, ferramentas e periféricos e lembrar onde cada um está guardado. Pensado para o celular, com busca instantânea.",
+  "local": "gaveta",
+  "ordem": 6,
+  "privado": true,
+  "midia": []
+}

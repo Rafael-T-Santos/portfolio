@@ -1,0 +1,9 @@
+{
+  "id": "check-my-load",
+  "nome": "Check My Load",
+  "descricao": "Conferência de mercadorias pelo celular, em três frentes: carga que sai, contagem de estoque e entrada de fornecedor. Um painel administrativo acompanha tudo e decide sobre as divergências.",
+  "local": "gaveta",
+  "ordem": 3,
+  "privado": true,
+  "midia": []
+}

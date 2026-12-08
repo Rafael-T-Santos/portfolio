@@ -1,0 +1,11 @@
+{
+  "id": "caloricio",
+  "nome": "Caloricio",
+  "descricao": "Calculadora de gasto calórico por exercício, feita para o desafio de calorias do time e para quem não tem relógio que faça essa conta. O mascote Caloricio veste a fantasia da atividade escolhida e fica desconfiado se a duração for exagerada.",
+  "local": "mesa",
+  "ordem": 6,
+  "privado": false,
+  "midia": [],
+  "testar": "https://caloricio.rafaeltoshiba.com.br",
+  "codigo": "https://github.com/Rafael-T-Santos/caloricio"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "pigmento-pulse",
+  "nome": "Pigmento Pulse",
+  "descricao": "Sistema web para consultar fórmulas de cores de tinta e calcular o preço de cada uma. Também organiza bases e tamanhos e cadastra o produto no sistema de gestão.",
+  "local": "gaveta",
+  "ordem": 7,
+  "privado": true,
+  "midia": [],
+  "credito": "Com a colaboração de Felipe de Oliveira Silva."
+}

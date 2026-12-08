@@ -1,0 +1,9 @@
+{
+  "id": "cobranca",
+  "nome": "Cobrança",
+  "descricao": "Painel operacional de cobrança ligado ao sistema de gestão da empresa. Quem cobra registra cada ligação, e as regras do processo ficam no servidor.",
+  "local": "gaveta",
+  "ordem": 5,
+  "privado": true,
+  "midia": []
+}

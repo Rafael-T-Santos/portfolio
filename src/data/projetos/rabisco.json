@@ -1,0 +1,10 @@
+{
+  "id": "rabisco",
+  "nome": "Rabisco sem Fio",
+  "descricao": "Telefone sem fio desenhado para jogar com 4 a 20 pessoas, cada uma no seu computador. Há salas com três ritmos de partida, personagens brasileiros sorteados e um álbum para ver no fim.",
+  "local": "mesa",
+  "ordem": 2,
+  "privado": true,
+  "midia": [],
+  "testar": "https://rabisco.rafaeltoshiba.com.br"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "pix",
+  "nome": "Pix Recebidos",
+  "descricao": "O vendedor confere na hora se o Pix do cliente caiu na conta, sem ligar para o financeiro. O sistema consulta a API do banco a cada poucos segundos, mostra os recebimentos numa tela com busca e pode imprimir numa impressora térmica.",
+  "local": "mesa",
+  "ordem": 5,
+  "privado": true,
+  "midia": []
+}

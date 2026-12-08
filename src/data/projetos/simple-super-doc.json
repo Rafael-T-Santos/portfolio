@@ -1,0 +1,11 @@
+{
+  "id": "simple-super-doc",
+  "nome": "simple-super-doc",
+  "descricao": "Biblioteca em TypeScript que lê um arquivo .docx no navegador, transforma em um modelo tipado e desenha o documento em HTML. Nada é enviado a servidor: tudo acontece na máquina de quem abre o arquivo.",
+  "local": "gaveta",
+  "ordem": 1,
+  "privado": false,
+  "midia": [],
+  "testar": "https://rafael-t-santos.github.io/simple-super-doc/",
+  "codigo": "https://github.com/Rafael-T-Santos/simple-super-doc"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "api-murder",
+  "nome": "API Murder",
+  "descricao": "Um jogo de investigação para aprender a consumir APIs: há um assassinato, e toda pista sai de uma requisição HTTP de verdade. Quando você erra, a própria API explica o que aconteceu, dentro da história.",
+  "local": "mesa",
+  "ordem": 1,
+  "privado": true,
+  "midia": [],
+  "testar": "https://api-murder.rafaeltoshiba.com.br"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "telinha",
+  "nome": "Telinha ESP32",
+  "descricao": "Uma placa ESP32 com tela de 2,8 polegadas que vira companheira de mesa. São sete telas trocadas por toque, entre elas relógio, clima, cotações, pomodoro, um bichinho e quanto falta para o fim do expediente.",
+  "local": "mesa",
+  "ordem": 3,
+  "privado": true,
+  "midia": []
+}

@@ -1,0 +1,9 @@
+{
+  "id": "televendas",
+  "nome": "Televendas",
+  "descricao": "Tela de trabalho para quem vende por telefone, com a lista de clientes para ligar, a ficha de cada um e o registro das ligações. A gerência tem um painel próprio de acompanhamento e configuração.",
+  "local": "gaveta",
+  "ordem": 4,
+  "privado": true,
+  "midia": []
+}

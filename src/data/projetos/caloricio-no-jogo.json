@@ -1,0 +1,9 @@
+{
+  "id": "caloricio-no-jogo",
+  "nome": "Calorício no jogo",
+  "descricao": "Experimento de romhacking para colocar o mascote Calorício no lugar do protagonista de um jogo de Super Nintendo. Envolve achar os gráficos dentro do jogo, redesenhar os quadros em pixel art e gerar tudo de novo por script.",
+  "local": "experimentos",
+  "ordem": 1,
+  "privado": true,
+  "midia": []
+}
