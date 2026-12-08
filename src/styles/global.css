@@ -276,6 +276,139 @@ body {
   text-decoration: underline;
 }
 
+/* ---------- gaveta ---------- */
+
+.cena {
+  container-type: inline-size;
+}
+
+/* --u é o tamanho, na tela, de 1 unidade do viewBox da mesa (1600x1000, "meet") */
+#gaveta {
+  --h: max(100svh, 520px);
+  --u: min(100cqw / 1600, var(--h) / 1000);
+  position: absolute;
+  top: calc((var(--h) - 1000 * var(--u)) / 2 + 802 * var(--u));
+  left: 50%;
+  translate: -50% 0;
+  width: min(1240 * var(--u), 100% - 16px);
+  min-width: min(340px, 100% - 16px);
+  pointer-events: none;
+}
+
+#gaveta summary,
+.gaveta-dentro {
+  pointer-events: auto;
+  border: 2px solid #3a2210;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* frente da gaveta */
+#gaveta summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: min(100%, max(520 * var(--u), 260px));
+  margin: 0 auto;
+  height: max(50 * var(--u), 44px);
+  border-radius: 4px 4px 10px 10px;
+  background: linear-gradient(#8a5630, #62391d);
+  box-shadow: inset 0 1px 0 #c99158, 0 8px 18px rgba(0, 0, 0, 0.45);
+  list-style: none;
+  cursor: pointer;
+}
+
+#gaveta summary::-webkit-details-marker {
+  display: none;
+}
+
+.gaveta-puxador {
+  width: 84px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(#f2d48a, #a97c2f);
+  box-shadow: 0 3px 3px rgba(0, 0, 0, 0.5);
+}
+
+.gaveta-etiqueta {
+  color: #ffe9c4;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+#gaveta summary:hover {
+  filter: brightness(1.12);
+}
+
+#gaveta summary:focus-visible,
+.gaveta-dentro a:focus-visible {
+  outline: 3px solid #ffe7a3;
+  outline-offset: 2px;
+}
+
+/* interior */
+.gaveta-dentro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 8px;
+  border-radius: 10px;
+  background: linear-gradient(#3a2212, #55331a);
+}
+
+.gaveta-projetos {
+  flex: 4 1 520px;
+}
+
+.gaveta-experimentos {
+  flex: 1 1 200px;
+  padding-left: 8px;
+  border-left: 3px solid #7a4b27;
+}
+
+.gaveta-dentro h2 {
+  margin: 0 0 4px;
+  color: #ffe9c4;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.gaveta-dentro ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gaveta-experimentos ul {
+  grid-template-columns: 1fr;
+}
+
+.gaveta-dentro a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 34px;
+  padding: 4px 10px;
+  border-top: 4px solid #b88a45;
+  border-radius: 6px;
+  background: linear-gradient(#e9c787, #d6ab66);
+  color: #2b1a0b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.gaveta-dentro a:hover {
+  background: #fbe3ae;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .obj .peca,
   .obj .sombra,

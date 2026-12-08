@@ -1,0 +1,26 @@
+---
+import { porLocal } from '../lib/projetos';
+
+const compartimentos = [
+  { id: 'gaveta-projetos', titulo: 'Mais projetos', projetos: porLocal('gaveta') },
+  { id: 'gaveta-experimentos', titulo: 'Experimentos', projetos: porLocal('experimentos') },
+];
+---
+<details id="gaveta">
+  <summary>
+    <span class="gaveta-puxador" aria-hidden="true"></span>
+    <span class="gaveta-etiqueta">Gaveta: mais projetos</span>
+  </summary>
+  <div class="gaveta-dentro">
+    {compartimentos.map(({ id, titulo, projetos }) => (
+      <section class={id} aria-labelledby={id}>
+        <h2 id={id}>{titulo}</h2>
+        <ul>
+          {projetos.map((p) => (
+            <li><a href={`#${p.id}`} data-projeto={p.id} aria-label={p.nome}>{p.nome}</a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</details>
