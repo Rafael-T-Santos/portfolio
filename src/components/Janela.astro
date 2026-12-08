@@ -1,0 +1,18 @@
+---
+import type { Projeto } from '../lib/projetos';
+interface Props { projetos: Projeto[] }
+const { projetos } = Astro.props;
+// "<" escapado para o JSON não fechar a tag <script>
+const dados = JSON.stringify(projetos).replace(/</g, '\\u003c');
+---
+<dialog id="janela" aria-labelledby="janela-titulo">
+  <div class="janela-papel">
+    <button class="janela-x" type="button" data-fechar aria-label="Fechar">×</button>
+    <div class="janela-corpo"></div>
+    <button class="janela-voltar" type="button" data-fechar>← voltar para a mesa</button>
+  </div>
+</dialog>
+<script type="application/json" id="dados-projetos" set:html={dados} />
+<script>
+  import '../scripts/janela';
+</script>

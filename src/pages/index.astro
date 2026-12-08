@@ -1,4 +1,7 @@
 ---
+import '../styles/global.css';
+import Mesa from '../components/Mesa.astro';
+import Janela from '../components/Janela.astro';
 import { carregarProjetos } from '../lib/projetos';
 
 const projetos = carregarProjetos();
@@ -9,11 +12,16 @@ const projetos = carregarProjetos();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>A bancada · Rafael Toshiba</title>
+    <meta name="description" content="Portfólio de Rafael Toshiba: cada objeto na mesa é um projeto." />
   </head>
   <body>
-    <h1>A bancada</h1>
-    <ul>
-      {projetos.map((p) => <li>{p.nome}</li>)}
-    </ul>
+    <main class="cena">
+      <header class="cabecalho">
+        <h1>Rafael Toshiba</h1>
+        <p>Esta é a minha bancada. Cada objeto é um projeto: passe o mouse ou use Tab, e clique para abrir.</p>
+      </header>
+      <Mesa />
+    </main>
+    <Janela projetos={projetos} />
   </body>
 </html>

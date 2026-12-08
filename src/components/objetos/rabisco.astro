@@ -1,0 +1,51 @@
+---
+// Bloco de desenho com espiral e um lápis ao lado. Deitado no tampo.
+import { plano } from '../../lib/perspectiva';
+interface Props { parte: 'sombra' | 'peca'; x: number; y: number }
+const { parte, x, y } = Astro.props;
+const t = plano(x, y, 5);
+const argolas = Array.from({ length: 11 }, (_, i) => -100 + i * 20);
+---
+{parte === 'sombra' ? (
+  <g transform={t}>
+    <rect x="-124" y="-150" width="250" height="306" rx="6" fill="#1a0e06" opacity=".42" filter="url(#desfoque)" transform="translate(10 12)" />
+    <rect x="132" y="-120" width="26" height="290" rx="10" fill="#1a0e06" opacity=".35" filter="url(#desfoque)" transform="translate(10 10) rotate(-14 145 25)" />
+  </g>
+) : (
+  <g transform={t}>
+    <!-- papelão e folhas -->
+    <rect x="-122" y="-150" width="244" height="302" rx="4" fill="#7d6a52" />
+    <rect x="-118" y="-146" width="238" height="292" rx="3" fill="#e8e2d2" />
+    <rect x="-118" y="-140" width="236" height="286" rx="3" fill="#fdfbf4" />
+    <!-- desenho -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="62" cy="-78" r="24" stroke="#f0a13a" stroke-width="5" />
+      <path d="M62 -116 v-10 M62 -30 v-10 M100 -78 h10 M14 -78 h10 M89 -105 l7 -7 M28 -44 l7 -7 M89 -51 l7 7 M28 -112 l7 7" stroke="#f0a13a" stroke-width="4" />
+      <path d="M53 -82 q3 -4 6 0 M66 -82 q3 -4 6 0 M54 -70 q8 8 16 0" stroke="#c4661f" stroke-width="3.5" />
+      <!-- bonequinho com balão "?" -->
+      <circle cx="-56" cy="-34" r="18" stroke="#2f6fd0" stroke-width="5" />
+      <path d="M-56 -16 V40 M-56 40 L-78 82 M-56 40 L-34 82 M-86 4 H-26" stroke="#2f6fd0" stroke-width="5" />
+      <path d="M-24 -88 h62 a12 12 0 0 1 12 12 v26 a12 12 0 0 1 -12 12 h-36 l-18 16 v-16 h-8 a12 12 0 0 1 -12 -12 v-26 a12 12 0 0 1 12 -12z" stroke="#555" stroke-width="3.5" transform="translate(-40 -32) scale(.8)" />
+      <path d="M-90 100 q30 -26 60 0 t60 0 t60 0" stroke="#e0662f" stroke-width="5" />
+    </g>
+    <text x="-50" y="-75" font-size="26" font-weight="700" fill="#555" font-family="'Segoe Print', 'Comic Sans MS', cursive">?</text>
+    <!-- espiral -->
+    <g fill="none" stroke="#4a4a4f" stroke-width="5" stroke-linecap="round">
+      {argolas.map((ax) => <path d={`M${ax} -138 v-14 a6 6 0 0 1 12 0`} />)}
+    </g>
+    <g fill="#3a3027">
+      {argolas.map((ax) => <circle cx={ax + 6} cy="-136" r="3.5" />)}
+    </g>
+    <!-- lápis -->
+    <g transform="rotate(-14 145 25)">
+      <path d="M134 -100 h22 v220 h-22z" fill="#f4b731" />
+      <path d="M134 -100 h7 v220 h-7z" fill="#ffd25c" />
+      <path d="M149 -100 h7 v220 h-7z" fill="#d6931b" />
+      <path d="M134 -126 h22 v16 h-22z" fill="#c9ccd2" />
+      <path d="M134 -120 h22 M134 -114 h22" stroke="#9aa0a8" stroke-width="2" />
+      <path d="M134 -126 v-16 a11 11 0 0 1 22 0 v16z" fill="#ef8a9a" />
+      <path d="M134 120 h22 l-11 40z" fill="#e8c497" />
+      <path d="M141 145 h8 l-4 15z" fill="#333" />
+    </g>
+  </g>
+)}

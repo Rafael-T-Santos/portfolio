@@ -1,0 +1,30 @@
+---
+// Tablet de quiosque com um cadeado na tela. Deitado no tampo.
+import { plano } from '../../lib/perspectiva';
+interface Props { parte: 'sombra' | 'peca'; x: number; y: number }
+const { parte, x, y } = Astro.props;
+const t = plano(x, y, -4);
+---
+{parte === 'sombra' ? (
+  <g transform={t}>
+    <rect x="-152" y="-106" width="310" height="218" rx="20" fill="#0d0703" opacity=".5" filter="url(#desfoque)" transform="translate(10 12)" />
+  </g>
+) : (
+  <g transform={t}>
+    <rect x="-152" y="-106" width="304" height="212" rx="20" fill="#0f1013" />
+    <rect x="-148" y="-102" width="296" height="204" rx="17" fill="#202227" />
+    <circle cx="0" cy="-94" r="3.5" fill="#3b4150" />
+    <rect x="-134" y="-86" width="268" height="176" rx="5" fill="url(#tela-azul)" />
+    <!-- barra de cima -->
+    <rect x="-134" y="-86" width="268" height="18" fill="#000" opacity=".18" />
+    <circle cx="112" cy="-77" r="3" fill="#fff" opacity=".7" /><circle cx="122" cy="-77" r="3" fill="#fff" opacity=".7" />
+    <!-- cadeado -->
+    <path d="M-22 -8 V-28 a22 22 0 0 1 44 0 V-8" stroke="#fff" stroke-width="10" fill="none" />
+    <rect x="-38" y="-10" width="76" height="58" rx="9" fill="#fff" />
+    <circle cx="0" cy="12" r="8" fill="#2a6fb0" />
+    <path d="M0 14 V32" stroke="#2a6fb0" stroke-width="7" stroke-linecap="round" />
+    <text x="0" y="76" text-anchor="middle" font-size="15" letter-spacing="5" fill="#fff" opacity=".85" font-family="'Segoe UI', system-ui, sans-serif" font-weight="600">TERMINUS</text>
+    <!-- reflexo -->
+    <path d="M-134 -86 H-20 L-134 40Z" fill="#fff" opacity=".07" />
+  </g>
+)}

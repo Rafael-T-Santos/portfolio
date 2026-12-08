@@ -1,0 +1,257 @@
+---
+import { porLocal } from '../lib/projetos';
+import { plano } from '../lib/perspectiva';
+import ApiMurder from './objetos/api-murder.astro';
+import Rabisco from './objetos/rabisco.astro';
+import Telinha from './objetos/telinha.astro';
+import Terminus from './objetos/terminus.astro';
+import Pix from './objetos/pix.astro';
+import Caloricio from './objetos/caloricio.astro';
+
+// Onde cada objeto fica no tampo (viewBox 1600x1000) e a altura do nome dele.
+const lugares: Record<string, { x: number; y: number; rotulo: number; Desenho: any }> = {
+  telinha: { x: 650, y: 505, rotulo: 308, Desenho: Telinha },
+  rabisco: { x: 985, y: 548, rotulo: 408, Desenho: Rabisco },
+  caloricio: { x: 1345, y: 590, rotulo: 360, Desenho: Caloricio },
+  'api-murder': { x: 330, y: 668, rotulo: 548, Desenho: ApiMurder },
+  terminus: { x: 715, y: 692, rotulo: 580, Desenho: Terminus },
+  pix: { x: 1075, y: 700, rotulo: 580, Desenho: Pix },
+};
+
+const objetos = porLocal('mesa')
+  .map((p) => {
+    const lugar = lugares[p.id];
+    if (!lugar) throw new Error(`Projeto "${p.id}" está na mesa mas não tem desenho`);
+    return { p, ...lugar };
+  })
+  .sort((a, b) => a.y - b.y); // os de trás primeiro
+
+const largura = (nome: string) => Math.round(nome.length * 12.6 + 44);
+const grao = [
+  'M262 470 C500 462 800 480 1338 466',
+  'M222 520 C520 506 900 532 1372 514',
+  'M180 575 C470 566 760 590 1060 572 S1330 586 1412 578',
+  'M134 640 C430 626 900 656 1458 636',
+  'M96 706 C400 694 820 718 1498 700',
+];
+---
+<section id="mesa" aria-label="A bancada: cada objeto é um projeto">
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Mesa com os projetos">
+    <defs>
+      <linearGradient id="parede" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1f2833" /><stop offset="1" stop-color="#3a4a5c" />
+      </linearGradient>
+      <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3b2a1f" /><stop offset="1" stop-color="#22170f" />
+      </linearGradient>
+      <linearGradient id="tampo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8a5630" /><stop offset=".55" stop-color="#b47a46" /><stop offset="1" stop-color="#c99158" />
+      </linearGradient>
+      <linearGradient id="frente" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7a4b27" /><stop offset="1" stop-color="#55331a" />
+      </linearGradient>
+      <linearGradient id="perna" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#4a2c16" /><stop offset=".4" stop-color="#6e4423" /><stop offset="1" stop-color="#3d2412" />
+      </linearGradient>
+      <linearGradient id="sombra-parede" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity=".45" />
+      </linearGradient>
+      <radialGradient id="luz-mesa">
+        <stop offset="0" stop-color="#ffe3a0" stop-opacity=".55" /><stop offset=".6" stop-color="#ffd98a" stop-opacity=".18" /><stop offset="1" stop-color="#ffd98a" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="luz-parede">
+        <stop offset="0" stop-color="#ffd98a" stop-opacity=".22" /><stop offset="1" stop-color="#ffd98a" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff1c4" stop-opacity=".35" /><stop offset="1" stop-color="#fff1c4" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="manila" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e9c787" /><stop offset="1" stop-color="#d6ab66" />
+      </linearGradient>
+      <linearGradient id="amarelo" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#e2b92a" /><stop offset=".35" stop-color="#f5d043" /><stop offset="1" stop-color="#e8c232" />
+      </linearGradient>
+      <linearGradient id="brilho-tela" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3dff7a" stop-opacity=".14" /><stop offset="1" stop-color="#3dff7a" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="tela-azul" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2f7fc4" /><stop offset="1" stop-color="#70c6ef" />
+      </linearGradient>
+      <linearGradient id="caneca" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#e8693a" /><stop offset=".35" stop-color="#ff9a64" /><stop offset="1" stop-color="#d95c2e" />
+      </linearGradient>
+      <linearGradient id="cupula" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#b8462a" /><stop offset=".5" stop-color="#e2683f" /><stop offset="1" stop-color="#a63c22" />
+      </linearGradient>
+      <pattern id="cortica" width="14" height="14" patternUnits="userSpaceOnUse">
+        <rect width="14" height="14" fill="#b88653" />
+        <circle cx="3" cy="4" r="1.3" fill="#9a6b3c" /><circle cx="10" cy="9" r="1" fill="#d2a571" /><circle cx="8" cy="2" r=".8" fill="#8c5f33" />
+      </pattern>
+      <pattern id="listras" width="48" height="48" patternUnits="userSpaceOnUse">
+        <rect width="24" height="48" fill="#fff" opacity=".018" />
+      </pattern>
+      <clipPath id="recorte-tampo"><path d="M300 430 H1300 L1530 760 H70Z" /></clipPath>
+      <filter id="desfoque" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" /></filter>
+      <filter id="desfoque-forte" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14" /></filter>
+    </defs>
+
+    <!-- sala: parede e chão vão além do viewBox para preencher telas de outra proporção -->
+    <rect x="-1600" y="-1000" width="4800" height="1832" fill="url(#parede)" />
+    <rect x="-1600" y="-1000" width="4800" height="1832" fill="url(#listras)" />
+    <ellipse cx="440" cy="250" rx="520" ry="330" fill="url(#luz-parede)" />
+    <rect x="-1600" y="832" width="4800" height="1200" fill="url(#chao)" />
+    <g stroke="#1a110b" stroke-width="2" opacity=".6">
+      <path d="M-1600 876 H3200 M-1600 930 H3200 M-1600 992 H3200" />
+      <path d="M40 832 v44 M380 832 v44 M760 832 v44 M1180 832 v44 M1560 832 v44 M200 876 v54 M620 876 v54 M1020 876 v54 M1420 876 v54 M90 930 v62 M520 930 v62 M960 930 v62 M1340 930 v62" />
+    </g>
+    <rect x="-1600" y="818" width="4800" height="16" fill="#1a222c" />
+    <path d="M-1600 818 H3200" stroke="#4b5b6d" stroke-width="2" />
+
+    <!-- quadro de cortiça -->
+    <g>
+      <rect x="566" y="96" width="350" height="236" rx="6" fill="#000" opacity=".3" filter="url(#desfoque)" transform="translate(8 10)" />
+      <rect x="560" y="92" width="350" height="236" rx="6" fill="#6a4529" />
+      <rect x="574" y="106" width="322" height="208" fill="url(#cortica)" />
+      <g transform="rotate(-5 640 170)">
+        <rect x="596" y="124" width="92" height="92" fill="#ffe36e" />
+        <path d="M606 152 h66 M606 168 h52 M606 184 h60" stroke="#b39a2e" stroke-width="3" />
+        <text x="608" y="146" font-size="16" font-weight="700" fill="#5c4a10" font-family="'Segoe Print', 'Comic Sans MS', cursive">ideias!</text>
+      </g>
+      <g transform="rotate(4 760 190)">
+        <rect x="708" y="126" width="112" height="132" fill="#fbf8ef" />
+        <path d="M724 228 l26 -44 l18 26 l14 -18 l24 36z" fill="#7fa7c9" />
+        <circle cx="790" cy="160" r="11" fill="#f0a13a" />
+        <path d="M720 242 h80" stroke="#c8c1b0" stroke-width="3" />
+      </g>
+      <g transform="rotate(-3 850 220)">
+        <rect x="818" y="168" width="70" height="70" fill="#ff9fb5" />
+        <path d="M828 192 h48 M828 206 h34 M828 220 h42" stroke="#b55a70" stroke-width="3" />
+      </g>
+      <rect x="610" y="248" width="120" height="50" fill="#a9e2c8" transform="rotate(3 670 272)" />
+      <path d="M624 268 h88 M624 282 h60" stroke="#4c8a6d" stroke-width="3" transform="rotate(3 670 272)" />
+      <circle cx="642" cy="128" r="7" fill="#d9363e" /><circle cx="764" cy="130" r="7" fill="#2f6fd0" />
+      <circle cx="853" cy="172" r="7" fill="#2b9a5a" /><circle cx="668" cy="252" r="6" fill="#e8b21f" />
+    </g>
+
+    <!-- estante -->
+    <g>
+      <!-- prateleira de cima -->
+      <path d="M1072 214 l22 30 h14 v-30z M1408 214 l-22 30 h-14 v-30z" fill="#4a2e18" />
+      <g>
+        <rect x="1094" y="96" width="30" height="104" fill="#c0573f" /><rect x="1094" y="110" width="30" height="5" fill="#e9c46a" />
+        <rect x="1126" y="82" width="24" height="118" fill="#e0b04a" /><rect x="1126" y="180" width="24" height="5" fill="#8a5a1a" />
+        <rect x="1152" y="104" width="34" height="96" fill="#4f8f7a" /><rect x="1158" y="118" width="22" height="22" rx="3" fill="#cfe7dc" opacity=".7" />
+        <rect x="1188" y="90" width="22" height="110" fill="#3f5f9e" />
+        <rect x="1212" y="100" width="28" height="100" fill="#8e4a7e" /><rect x="1212" y="170" width="28" height="4" fill="#e7c2dd" />
+        <rect x="1236" y="104" width="24" height="98" fill="#d9d2bf" transform="rotate(16 1236 202)" />
+      </g>
+      <!-- vaso com planta -->
+      <g>
+        <path d="M1332 150 q-30 -40 -8 -70 q12 30 14 64z" fill="#3f8f57" />
+        <path d="M1342 150 q10 -54 44 -66 q-6 40 -38 70z" fill="#4fa865" />
+        <path d="M1336 152 q-50 -10 -62 -44 q36 2 66 40z" fill="#357a49" />
+        <path d="M1340 150 q4 -50 -6 -86 q24 26 14 88z" fill="#5cbf74" />
+        <path d="M1308 150 h64 l-8 50 h-48z" fill="#c8673c" /><rect x="1304" y="146" width="72" height="12" rx="3" fill="#dd7b4c" />
+      </g>
+      <rect x="1060" y="200" width="360" height="14" fill="#7a4c2a" /><rect x="1060" y="196" width="360" height="5" fill="#a26a3d" />
+      <!-- prateleira de baixo -->
+      <path d="M1072 344 l22 30 h14 v-30z M1408 344 l-22 30 h-14 v-30z" fill="#4a2e18" />
+      <rect x="1096" y="306" width="116" height="20" fill="#3f5f9e" /><rect x="1102" y="286" width="104" height="20" fill="#e0b04a" /><rect x="1092" y="266" width="112" height="20" fill="#c0573f" />
+      <!-- globo -->
+      <g>
+        <path d="M1258 330 h40 l-6 -8 h-28z" fill="#3a3a42" />
+        <path d="M1278 322 v-10" stroke="#3a3a42" stroke-width="5" />
+        <circle cx="1278" cy="282" r="30" fill="#5fa8d3" />
+        <path d="M1262 268 q10 -8 18 2 q-4 10 -14 8z M1282 288 q12 -6 16 6 q-6 12 -16 6z M1256 290 q8 2 6 10 q-6 0 -8 -6z" fill="#7cbf6a" />
+        <path d="M1244 300 A38 38 0 0 0 1306 252" stroke="#c9a55a" stroke-width="4" fill="none" />
+      </g>
+      <g>
+        <rect x="1330" y="262" width="62" height="68" rx="3" fill="#2b2b33" />
+        <rect x="1338" y="270" width="46" height="46" fill="#9cc7e6" />
+        <path d="M1338 316 l16 -20 l10 12 l8 -8 l12 16z" fill="#5f8f5a" />
+      </g>
+      <rect x="1060" y="330" width="360" height="14" fill="#7a4c2a" /><rect x="1060" y="326" width="360" height="5" fill="#a26a3d" />
+    </g>
+
+    <!-- sombra da mesa na parede e no chão -->
+    <rect x="280" y="400" width="1040" height="34" fill="url(#sombra-parede)" />
+    <path d="M120 858 H1480 L1520 996 H80Z" fill="#000" opacity=".45" filter="url(#desfoque-forte)" />
+
+    <!-- pernas de trás -->
+    <path d="M318 840 h28 l-2 64 h-24z M1254 840 h28 l-2 64 h-24z" fill="#3a2212" />
+    <!-- avental e pernas da frente -->
+    <rect x="106" y="796" width="1388" height="58" fill="#4a2c16" />
+    <path d="M106 852 H1494" stroke="#2c180b" stroke-width="3" />
+    <path d="M98 800 H160 L153 990 H106Z" fill="url(#perna)" />
+    <path d="M1440 800 H1502 L1494 990 H1447Z" fill="url(#perna)" />
+    <ellipse cx="130" cy="992" rx="40" ry="7" fill="#000" opacity=".4" />
+    <ellipse cx="1470" cy="992" rx="40" ry="7" fill="#000" opacity=".4" />
+
+    <!-- tampo -->
+    <path d="M300 430 H1300 L1530 760 H70Z" fill="url(#tampo)" />
+    <g clip-path="url(#recorte-tampo)" fill="none" stroke="#6b3f1f" stroke-width="1.6" opacity=".35">
+      {grao.map((d) => <path d={d} />)}
+    </g>
+    <ellipse cx="610" cy="598" rx="420" ry="150" fill="url(#luz-mesa)" />
+    <path d="M300 430 H1300" stroke="#5c3719" stroke-width="3" />
+    <path d="M70 760 H1530 V800 H70Z" fill="url(#frente)" />
+    <path d="M70 760 H1530" stroke="#e3ab74" stroke-width="3" />
+    <path d="M70 800 H1530" stroke="#3a2210" stroke-width="2" />
+
+    <!-- miudezas no tampo (não clicáveis) -->
+    <g aria-hidden="true">
+      <!-- porta-lápis -->
+      <ellipse cx="1206" cy="474" rx="34" ry="9" fill="#1a0e06" opacity=".4" filter="url(#desfoque)" />
+      <path d="M1192 410 l-12 -44 M1206 410 l4 -50 M1218 410 l16 -38" stroke-width="7" stroke-linecap="round" stroke="#f4b731" />
+      <path d="M1206 410 l4 -50" stroke="#2f6fd0" stroke-width="7" stroke-linecap="round" />
+      <path d="M1180 404 h52 l-4 64 q-22 8 -44 0z" fill="#3e6f8f" />
+      <ellipse cx="1206" cy="404" rx="26" ry="7" fill="#2f566f" />
+      <!-- bloquinho de notas -->
+      <g transform={`translate(1395 712) ${plano(1395, 712, 18)}`}>
+        <rect x="-44" y="-44" width="88" height="88" fill="#1a0e06" opacity=".35" transform="translate(5 6)" />
+        <rect x="-44" y="-44" width="88" height="88" fill="#e6c94c" />
+        <rect x="-44" y="-48" width="88" height="88" fill="#ffe36e" />
+        <path d="M-30 -24 h56 M-30 -6 h44 M-30 12 h50" stroke="#b39a2e" stroke-width="4" />
+      </g>
+      <!-- marca de caneca -->
+      <ellipse cx="1236" cy="640" rx="40" ry="12" fill="none" stroke="#6b3f1f" stroke-width="3" opacity=".3" />
+    </g>
+
+    <!-- luminária -->
+    <g aria-hidden="true">
+      <ellipse cx="372" cy="512" rx="70" ry="16" fill="#1a0e06" opacity=".5" filter="url(#desfoque)" />
+      <ellipse cx="364" cy="502" rx="58" ry="15" fill="#18181c" />
+      <ellipse cx="364" cy="496" rx="54" ry="13" fill="#2c2d34" />
+      <path d="M364 494 L300 320" stroke="#2c2d34" stroke-width="13" stroke-linecap="round" />
+      <path d="M364 494 L300 320" stroke="#4a4c56" stroke-width="4" stroke-linecap="round" />
+      <path d="M300 320 L438 232" stroke="#2c2d34" stroke-width="12" stroke-linecap="round" />
+      <path d="M300 320 L438 232" stroke="#4a4c56" stroke-width="4" stroke-linecap="round" />
+      <circle cx="300" cy="320" r="13" fill="#18181c" /><circle cx="300" cy="320" r="5" fill="#6a6c76" />
+      <circle cx="364" cy="494" r="10" fill="#18181c" />
+      <!-- facho de luz -->
+      <path d="M452 300 L528 278 L860 640 L380 660Z" fill="url(#cone)" style="mix-blend-mode:screen" />
+      <!-- cúpula -->
+      <circle cx="440" cy="232" r="13" fill="#18181c" />
+      <path d="M424 222 L470 200 L540 286 L452 312Z" fill="url(#cupula)" />
+      <ellipse cx="496" cy="300" rx="46" ry="13" transform="rotate(-17 496 300)" fill="#fff1c4" />
+      <ellipse cx="496" cy="300" rx="70" ry="26" transform="rotate(-17 496 300)" fill="#fff1c4" opacity=".25" filter="url(#desfoque)" />
+      <path d="M434 222 L470 206" stroke="#f19a74" stroke-width="3" opacity=".7" />
+    </g>
+
+    <!-- projetos -->
+    {objetos.map(({ p, x, y, rotulo, Desenho }) => {
+      const w = largura(p.nome);
+      return (
+        <a class="obj" href={`#${p.id}`} data-projeto={p.id} aria-label={p.nome}>
+          <g transform={`translate(${x} ${y})`}><g class="sombra"><Desenho parte="sombra" x={x} y={y} /></g></g>
+          <g class="peca"><g transform={`translate(${x} ${y})`}><Desenho parte="peca" x={x} y={y} /></g></g>
+          <g class="nome" aria-hidden="true" transform={`translate(${x} ${rotulo})`}>
+            <rect x={-w / 2} y="-22" width={w} height="44" rx="10" />
+            <path d="M-9 21 L0 31 L9 21Z" />
+            <text y="8">{p.nome}</text>
+          </g>
+        </a>
+      );
+    })}
+  </svg>
+</section>

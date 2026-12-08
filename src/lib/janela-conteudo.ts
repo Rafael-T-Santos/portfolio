@@ -1,0 +1,38 @@
+import type { Projeto } from './projetos';
+
+const esc = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+const cadeado =
+  '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>';
+
+function midia({ src, alt }: Projeto['midia'][number]): string {
+  if (/\.mp4$/i.test(src)) {
+    return `<video src="${esc(src)}" aria-label="${esc(alt)}" autoplay muted loop playsinline controls preload="metadata"></video>`;
+  }
+  return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+}
+
+/** HTML do conteúdo da janela. Só é inserido ao abrir, então a mídia só carrega aí. */
+export function montarJanela(p: Projeto): string {
+  const partes: string[] = [`<h2 id="janela-titulo">${esc(p.nome)}</h2>`];
+
+  if (p.privado) {
+    const selo = p.testar ? 'Código privado' : 'Projeto privado';
+    partes.push(`<p class="selo">${cadeado}<span>${selo}</span></p>`);
+  }
+
+  if (p.midia.length) {
+    partes.push(`<div class="janela-midia">${p.midia.map(midia).join('')}</div>`);
+  }
+
+  partes.push(`<p class="janela-descricao">${esc(p.descricao)}</p>`);
+  if (p.credito) partes.push(`<p class="janela-credito">${esc(p.credito)}</p>`);
+
+  const links: string[] = [];
+  if (p.testar) links.push(`<a class="botao botao-principal" href="${esc(p.testar)}" target="_blank" rel="noopener noreferrer">Testar ↗</a>`);
+  if (p.codigo) links.push(`<a class="botao" href="${esc(p.codigo)}" target="_blank" rel="noopener noreferrer">Ver código ↗</a>`);
+  if (links.length) partes.push(`<p class="janela-links">${links.join('')}</p>`);
+
+  return partes.join('');
+}

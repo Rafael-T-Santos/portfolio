@@ -1,0 +1,34 @@
+---
+// Caneca com carinha e vapor. Em pé no tampo; origem = base no centro.
+interface Props { parte: 'sombra' | 'peca'; x: number; y: number }
+const { parte } = Astro.props;
+---
+{parte === 'sombra' ? (
+  <g>
+    <ellipse cx="14" cy="4" rx="74" ry="16" fill="#1a0e06" opacity=".5" filter="url(#desfoque)" />
+  </g>
+) : (
+  <g>
+    <!-- vapor -->
+    <g class="vapor" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".35">
+      <path d="M-14 -142 q-12 -18 0 -34 t0 -34" />
+      <path d="M14 -146 q12 -18 0 -34 t0 -30" />
+    </g>
+    <!-- alça -->
+    <path d="M44 -104 C100 -110 100 -30 44 -36" stroke="#d65f30" stroke-width="17" fill="none" />
+    <path d="M44 -104 C92 -108 92 -32 44 -38" stroke="#f08a5b" stroke-width="6" fill="none" opacity=".6" />
+    <!-- corpo -->
+    <path d="M-52 -128 V-14 Q-52 8 0 8 Q52 8 52 -14 V-128Z" fill="url(#caneca)" />
+    <ellipse cx="0" cy="-128" rx="52" ry="14" fill="#ffbe98" />
+    <ellipse cx="0" cy="-127" rx="44" ry="10" fill="#4a2a17" />
+    <ellipse cx="-8" cy="-129" rx="18" ry="3.5" fill="#8a5a3a" opacity=".7" />
+    <!-- carinha -->
+    <ellipse cx="-17" cy="-74" rx="5" ry="6.5" fill="#2a1a12" />
+    <ellipse cx="17" cy="-74" rx="5" ry="6.5" fill="#2a1a12" />
+    <circle cx="-15" cy="-76" r="1.8" fill="#fff" /><circle cx="19" cy="-76" r="1.8" fill="#fff" />
+    <ellipse cx="-31" cy="-58" rx="9" ry="5" fill="#ff6f86" opacity=".55" />
+    <ellipse cx="31" cy="-58" rx="9" ry="5" fill="#ff6f86" opacity=".55" />
+    <path d="M-13 -58 Q0 -44 13 -58" stroke="#2a1a12" stroke-width="4" fill="none" stroke-linecap="round" />
+    <path d="M-40 -118 V-30" stroke="#fff" stroke-width="7" opacity=".22" stroke-linecap="round" />
+  </g>
+)}

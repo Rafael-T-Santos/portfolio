@@ -1,0 +1,35 @@
+---
+// Caixinha amarela com a telinha do ESP32. Em pé no tampo; origem = base no centro.
+interface Props { parte: 'sombra' | 'peca'; x: number; y: number }
+const { parte } = Astro.props;
+---
+{parte === 'sombra' ? (
+  <g>
+    <ellipse cx="14" cy="2" rx="112" ry="17" fill="#1a0e06" opacity=".5" filter="url(#desfoque)" />
+    <path d="M100 -24 C140 -14 128 6 186 -6" stroke="#1a0e06" stroke-width="8" fill="none" opacity=".25" filter="url(#desfoque)" transform="translate(4 8)" />
+  </g>
+) : (
+  <g>
+    <!-- cabo USB -->
+    <path d="M96 -30 C140 -24 126 -2 190 -10" stroke="#25262b" stroke-width="7" fill="none" stroke-linecap="round" />
+    <rect x="90" y="-38" width="14" height="16" rx="2" fill="#9aa0a8" />
+    <!-- caixa -->
+    <path d="M-86 -124 L86 -124 L98 -140 L-76 -140Z" fill="#fbe27a" />
+    <path d="M86 -124 L98 -140 L98 -14 L86 0Z" fill="#c79f1d" />
+    <rect x="-86" y="-124" width="172" height="124" rx="5" fill="url(#amarelo)" />
+    <path d="M-80 -120 H80" stroke="#fff3b8" stroke-width="3" opacity=".7" />
+    <!-- tela -->
+    <rect x="-72" y="-110" width="144" height="86" rx="7" fill="#1b1c1e" />
+    <rect x="-64" y="-102" width="128" height="70" rx="3" fill="#0b1f15" />
+    <rect x="-64" y="-102" width="128" height="70" rx="3" fill="url(#brilho-tela)" />
+    <text x="-56" y="-82" font-size="14" fill="#7dffa8" font-family="Consolas, 'Courier New', monospace">&gt; oi, tudo bem?</text>
+    <text x="-24" y="-46" font-size="28" fill="#7dffa8" font-family="Consolas, 'Courier New', monospace" font-weight="700">^_^</text>
+    <path d="M-60 -98 L-30 -98" stroke="#fff" stroke-width="2" opacity=".15" />
+    <!-- botões e LED -->
+    <circle cx="-54" cy="-11" r="5.5" fill="#b8901a" /><circle cx="-54" cy="-12" r="4" fill="#6b5a2a" />
+    <circle cx="-34" cy="-11" r="5.5" fill="#b8901a" /><circle cx="-34" cy="-12" r="4" fill="#6b5a2a" />
+    <circle cx="58" cy="-12" r="4" fill="#3dff7a" />
+    <circle cx="58" cy="-12" r="9" fill="#3dff7a" opacity=".25" />
+    <path d="M-82 0 H82" stroke="#a7841a" stroke-width="3" />
+  </g>
+)}
