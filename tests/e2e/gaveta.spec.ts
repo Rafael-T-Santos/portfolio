@@ -9,13 +9,13 @@ test('fechada ao carregar', async ({ page }) => {
   await expect(page.locator(`${gaveta} [data-projeto="food-secreto"]`)).toBeHidden();
 });
 
-test('ao abrir, 7 projetos e "Experimentos" com 2', async ({ page }) => {
+test('ao abrir, 7 projetos e "Experimentos" com 1', async ({ page }) => {
   await page.goto('/');
   await page.locator(`${gaveta} summary`).click();
   const projetos = page.getByRole('region', { name: 'Mais projetos' }).getByRole('link');
   const experimentos = page.getByRole('region', { name: 'Experimentos' }).getByRole('link');
   await expect(projetos).toHaveCount(7);
-  await expect(experimentos).toHaveCount(2);
+  await expect(experimentos).toHaveCount(1);
   for (const link of [...(await projetos.all()), ...(await experimentos.all())]) {
     const id = await link.getAttribute('data-projeto');
     await expect(link).toHaveAttribute('href', `#${id}`);

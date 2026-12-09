@@ -14,7 +14,7 @@ const exemplo = {
 test('quantidades por local', () => {
   expect(porLocal('mesa')).toHaveLength(6);
   expect(porLocal('gaveta')).toHaveLength(7);
-  expect(porLocal('experimentos')).toHaveLength(2);
+  expect(porLocal('experimentos')).toHaveLength(1);
 });
 
 test('ids na ordem de cada local', () => {
@@ -22,7 +22,7 @@ test('ids na ordem de cada local', () => {
     'api-murder', 'rabisco', 'telinha', 'terminus', 'pix', 'caloricio',
     'simple-super-doc', 'food-secreto', 'check-my-load', 'televendas', 'cobranca',
     'catalogo-pessoal', 'pigmento-pulse',
-    'caloricio-no-jogo', 'youtube-android-auto',
+    'caloricio-no-jogo',
   ]);
 });
 

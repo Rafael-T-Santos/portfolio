@@ -1,9 +1,0 @@
-{
-  "id": "youtube-android-auto",
-  "nome": "YouTube no Android Auto",
-  "descricao": "Tentativa de assistir na central do carro, só com ele parado, um vídeo compartilhado do celular. O app instala e recebe o link no celular, mas o Android Auto não o mostra na tela do carro, e o projeto está pausado.",
-  "local": "experimentos",
-  "ordem": 2,
-  "privado": true,
-  "midia": []
-}
