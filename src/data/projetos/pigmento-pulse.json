@@ -5,6 +5,32 @@
   "local": "gaveta",
   "ordem": 7,
   "privado": true,
-  "midia": [],
+  "midia": [
+    {
+      "src": "/midia/pigmento-pulse/pp-formula-cor-notebook.png",
+      "tela": "notebook",
+      "alt": "Resultado de uma consulta no computador: faixa na cor Azul Exemplo com código e RGB, a base e o tamanho escolhidos, o estoque da base, a tabela de corantes com mililitros e percentual de cada um, o preço de venda no varejo e o aviso de produto já cadastrado."
+    },
+    {
+      "src": "/midia/pigmento-pulse/pp-consulta-cor.mp4",
+      "tela": "notebook",
+      "alt": "Vídeo curto: o atendente digita \"lav\" na busca de cor, escolhe Lavanda Modelo, a base, o galão e a tabela de varejo, clica em Consultar e o resultado aparece na cor escolhida, com a fórmula de corantes e o preço de venda."
+    },
+    {
+      "src": "/midia/pigmento-pulse/pp-calculo-preco.png",
+      "tela": "notebook",
+      "alt": "Cálculo para 6 latas da cor Terracota Fictícia na tabela de atacado com contribuinte: corantes por lata e no total, valor unitário, quantidade e valor total do pedido."
+    },
+    {
+      "src": "/midia/pigmento-pulse/pp-cadastro.png",
+      "tela": "notebook",
+      "alt": "Janela de confirmação de tinta cadastrada com sucesso, mostrando o código gerado e o nome do produto montado a partir da linha, da base, do volume e da cor, com botões para copiar cada um."
+    },
+    {
+      "src": "/midia/pigmento-pulse/pp-bases-tamanhos.png",
+      "tela": "notebook",
+      "alt": "Formulário de consulta com a cor Terracota Fictícia e o tamanho lata escolhidos, e a lista de bases aberta mostrando só as linhas de tinta que têm fórmula para essa cor."
+    }
+  ],
   "credito": "Com a colaboração de Felipe de Oliveira Silva."
 }
