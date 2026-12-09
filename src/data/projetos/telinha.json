@@ -1,9 +1,50 @@
 {
   "id": "telinha",
   "nome": "Telinha ESP32",
-  "descricao": "Uma placa ESP32 com tela de 2,8 polegadas que vira companheira de mesa. São sete telas trocadas por toque, entre elas relógio, clima, cotações, pomodoro, um bichinho e quanto falta para o fim do expediente.",
+  "descricao": "Uma placa ESP32 com tela de 2,8 polegadas que vira companheira de mesa. São sete telas trocadas por toque, entre elas relógio, clima, cotações, pomodoro, um bichinho e quanto falta para o fim do expediente. As imagens são renders das telas da placa, não fotos.",
   "local": "mesa",
   "ordem": 3,
   "privado": true,
-  "midia": []
+  "midia": [
+    {
+      "src": "/midia/telinha/telinha-expediente.png",
+      "tela": "foto",
+      "alt": "Render da tela da placa, não é foto: contagem regressiva de 02:47:12 até as 18h, barra de progresso em 72%, ampulheta animada e a frase \"Passou da metade, guerreiro\"."
+    },
+    {
+      "src": "/midia/telinha/telinha-virada-18h.mp4",
+      "tela": "foto",
+      "alt": "Vídeo do render da tela, não é gravação da placa: os últimos segundos da contagem, com o bonequinho correndo para a porta, e a virada das 18h com \"VAZA!\", LED piscando e confete."
+    },
+    {
+      "src": "/midia/telinha/telinha-pomodoro.png",
+      "tela": "foto",
+      "alt": "Render da tela da placa, não é foto: pomodoro na fase de foco, contando 18:42 em números grandes, com as dicas de toque embaixo."
+    },
+    {
+      "src": "/midia/telinha/telinha-pomodoro-fim.mp4",
+      "tela": "foto",
+      "alt": "Vídeo do render da tela, não é gravação da placa: o foco do pomodoro termina, aparece \"Hora da pausa!\" em fundo verde com o LED verde e, depois de um toque, começa a pausa de 5 minutos."
+    },
+    {
+      "src": "/midia/telinha/telinha-clima.png",
+      "tela": "foto",
+      "alt": "Render da tela da placa, não é foto: clima da cidade fictícia Vila Exemplo, 28 graus com poucas nuvens, umidade, chance de chuva, mínima e máxima do dia e previsão de amanhã, com dados inventados."
+    },
+    {
+      "src": "/midia/telinha/telinha-cotacoes.png",
+      "tela": "foto",
+      "alt": "Render da tela da placa, não é foto: cotações de dólar, euro e bitcoin em reais com setas de alta e baixa; os valores são exemplos redondos, não cotações reais."
+    },
+    {
+      "src": "/midia/telinha/telinha-bichinho.png",
+      "tela": "foto",
+      "alt": "Render da tela da placa, não é foto: o bichinho, um rosto azul-claro, feliz depois do carinho, com bochechas rosadas e corações subindo."
+    },
+    {
+      "src": "/midia/telinha/telinha-vaza.png",
+      "tela": "foto",
+      "alt": "Render da tela da placa, não é foto: às 18h a tela fica verde com \"VAZA!\" e \"Sao 18h. Corre!\", confete caindo e o LED aceso."
+    }
+  ]
 }

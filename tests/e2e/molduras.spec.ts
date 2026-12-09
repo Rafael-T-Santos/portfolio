@@ -83,6 +83,14 @@ test('Cobrança: cinco mídias em moldura de notebook, com alt', async ({ page }
   for (const img of await janela.locator('.moldura img').all()) await expect(img).toHaveAttribute('alt', /.+/);
 });
 
+test('Telinha: oito mídias sem moldura de aparelho, dois vídeos, com alt', async ({ page }) => {
+  const janela = await abrirComMidia(page, 'telinha');
+  await expect(janela.locator('.moldura-foto')).toHaveCount(8);
+  await expect(janela.locator('.moldura-celular, .moldura-notebook, .moldura-tela, .moldura-base, .moldura-camera')).toHaveCount(0);
+  await expect(janela.locator('.moldura-foto video')).toHaveCount(2);
+  for (const img of await janela.locator('.moldura-foto img').all()) await expect(img).toHaveAttribute('alt', /Render da tela/);
+});
+
 test('Pigmento Pulse: cinco mídias em moldura de notebook, com alt', async ({ page }) => {
   const janela = await abrirComMidia(page, 'pigmento-pulse');
   await expect(janela.locator('.moldura-notebook')).toHaveCount(5);
@@ -102,7 +110,7 @@ test('Check My Load a 1440: celulares lado a lado, em pé', async ({ page }) => 
   expect(nb.width).toBeGreaterThan(nb.height);
 });
 
-for (const id of ['pix', 'check-my-load', 'televendas', 'cobranca', 'pigmento-pulse']) {
+for (const id of ['pix', 'check-my-load', 'televendas', 'cobranca', 'pigmento-pulse', 'telinha']) {
   test(`${id}: sem rolagem lateral a 1440x900`, async ({ page }) => {
     await abrirComMidia(page, id);
     await semRolagemLateral(page);
@@ -112,7 +120,7 @@ for (const id of ['pix', 'check-my-load', 'televendas', 'cobranca', 'pigmento-pu
 test.describe('no celular (360x740)', () => {
   test.use({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
 
-  for (const id of ['pix', 'check-my-load', 'televendas', 'cobranca', 'pigmento-pulse']) {
+  for (const id of ['pix', 'check-my-load', 'televendas', 'cobranca', 'pigmento-pulse', 'telinha']) {
     test(`${id}: sem rolagem lateral`, async ({ page }) => {
       await abrirComMidia(page, id);
       await semRolagemLateral(page);
