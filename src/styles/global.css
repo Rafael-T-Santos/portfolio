@@ -703,6 +703,27 @@ body {
   }
 }
 
+/* toque (tablet etc.): sem hover, então os nomes ficam à vista e os alvos têm 44px */
+@media (hover: none), (pointer: coarse) {
+  .obj .nome {
+    opacity: 1;
+  }
+
+  .gaveta-dentro a {
+    min-height: 44px;
+  }
+
+  .janela-x {
+    width: 44px;
+    height: 44px;
+  }
+
+  .janela-voltar {
+    min-height: 44px;
+    padding: 12px 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .obj .peca,
   .obj .sombra,
