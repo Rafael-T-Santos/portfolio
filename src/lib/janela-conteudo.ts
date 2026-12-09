@@ -10,6 +10,8 @@ function midia({ src, alt, tela }: Projeto['midia'][number]): string {
   const conteudo = /\.mp4$/i.test(src)
     ? `<video src="${esc(src)}" aria-label="${esc(alt)}" muted loop playsinline controls preload="metadata"></video>`
     : `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+  // Foto do aparelho: já mostra o aparelho, então vai sem moldura, só com sombra e cantos.
+  if (tela === 'foto') return `<div class="moldura moldura-foto">${conteudo}</div>`;
   // As peças da moldura (câmera do celular, base do notebook) são só desenho.
   if (tela === 'celular') {
     return `<div class="moldura moldura-celular"><div class="moldura-tela"><span class="moldura-camera" aria-hidden="true"></span>${conteudo}</div></div>`;

@@ -44,7 +44,7 @@ test('projetos da empresa são privados e sem código', () => {
 
 test('toda mídia diz em que tela aparece', () => {
   for (const p of carregarProjetos()) {
-    for (const m of p.midia) expect(['celular', 'notebook'], `${p.id} ${m.src}`).toContain(m.tela);
+    for (const m of p.midia) expect(['celular', 'notebook', 'foto'], `${p.id} ${m.src}`).toContain(m.tela);
   }
 });
 
@@ -75,9 +75,14 @@ describe('validar', () => {
     expect(() => validar({ ...exemplo, [campo]: valor })).toThrow(new RegExp(`exemplo.*${campo}`));
   });
 
-  test.each([undefined, 'tablet', ''])('mídia sem tela válida (%j): erro cita o id e "tela"', (tela) => {
+  test.each([undefined, 'tablet', '', 'Foto'])('mídia sem tela válida (%j): erro cita o id e "tela"', (tela) => {
     const midia = [{ src: '/midia/x.png', alt: 'Tela', tela }];
     expect(() => validar({ ...exemplo, midia })).toThrow(/exemplo.*midia\[0\]\.tela/);
+  });
+
+  test('aceita mídia "foto" (sem moldura)', () => {
+    const midia = [{ src: '/midia/x.png', alt: 'Foto da placa', tela: 'foto' }];
+    expect(validar({ ...exemplo, midia }).midia).toEqual(midia);
   });
 
   test('aceita mídia de celular e de notebook', () => {

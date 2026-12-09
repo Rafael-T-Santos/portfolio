@@ -1,10 +1,16 @@
 import { expect, test, type Page } from '@playwright/test';
+import { montarJanela } from '../../src/lib/janela-conteudo';
+import type { Projeto } from '../../src/lib/projetos';
 
 // Abre a janela pelo hash e espera toda a mídia carregar (as imagens são lazy).
 async function abrirComMidia(page: Page, id: string) {
   await page.goto(`/#${id}`);
+  await expect(page.locator('#janela')).toBeVisible();
+  return esperarMidia(page);
+}
+
+async function esperarMidia(page: Page) {
   const janela = page.locator('#janela');
-  await expect(janela).toBeVisible();
   for (const m of await janela.locator('.moldura img, .moldura video').all()) {
     await m.scrollIntoViewIfNeeded();
     await expect
@@ -117,5 +123,62 @@ test.describe('no celular (360x740)', () => {
     const janela = await abrirComMidia(page, 'check-my-load');
     const caixas = await Promise.all((await janela.locator('.moldura-celular').all()).map(async (m) => (await m.boundingBox())!));
     for (let i = 1; i < caixas.length; i++) expect(caixas[i].y).toBeGreaterThan(caixas[i - 1].y + caixas[i - 1].height - 1);
+  });
+});
+
+// Nenhum projeto publicado usa 'foto' ainda: abre a janela e troca o conteúdo pelo HTML
+// que o site geraria, com mídias que já existem (uma larga, uma alta e um vídeo).
+const comFotos: Projeto = {
+  id: 'fotos',
+  nome: 'Fotos',
+  descricao: 'Teste de mídia sem moldura.',
+  local: 'mesa',
+  ordem: 1,
+  privado: false,
+  midia: [
+    { src: '/midia/pix/pix-lista.png', alt: 'Foto larga', tela: 'foto' },
+    { src: '/midia/check-my-load/cml-carga-marcas.png', alt: 'Foto alta', tela: 'foto' },
+    { src: '/midia/pix/pix-novo-chegando.mp4', alt: 'Vídeo da placa', tela: 'foto' },
+  ],
+};
+
+async function abrirComFotos(page: Page) {
+  await abrirComMidia(page, 'pix');
+  await page.locator('#janela .janela-corpo').evaluate((el, html) => (el.innerHTML = html), montarJanela(comFotos));
+  return esperarMidia(page);
+}
+
+async function fotosCentradasSemMoldura(page: Page) {
+  const janela = page.locator('#janela');
+  await expect(janela.locator('.moldura-foto')).toHaveCount(3);
+  await expect(janela.locator('.moldura-celular, .moldura-notebook, .moldura-tela, .moldura-base, .moldura-camera')).toHaveCount(0);
+  const corpo = (await janela.locator('.janela-midia').boundingBox())!;
+  for (const m of await janela.locator('.moldura-foto img, .moldura-foto video').all()) {
+    const c = (await m.boundingBox())!;
+    // centralizada na área de mídia
+    expect(Math.abs(c.x + c.width / 2 - (corpo.x + corpo.width / 2))).toBeLessThan(2);
+    const estilo = await m.evaluate((el) => getComputedStyle(el));
+    expect(estilo.boxShadow).not.toBe('none');
+    expect(parseFloat(estilo.borderTopLeftRadius)).toBeGreaterThan(0);
+    // sem distorcer: a proporção da caixa é a da mídia
+    const proporcao = await m.evaluate((el) =>
+      el instanceof HTMLImageElement ? el.naturalWidth / el.naturalHeight : (el as HTMLVideoElement).videoWidth / (el as HTMLVideoElement).videoHeight,
+    );
+    expect(Math.abs(c.width / c.height - proporcao)).toBeLessThan(0.03);
+  }
+  await semRolagemLateral(page);
+}
+
+test('foto: sem moldura, centrada, com sombra e sem rolagem a 1440x900', async ({ page }) => {
+  await abrirComFotos(page);
+  await fotosCentradasSemMoldura(page);
+});
+
+test.describe('foto no celular (360x740)', () => {
+  test.use({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+
+  test('foto: sem moldura, centrada e sem rolagem lateral', async ({ page }) => {
+    await abrirComFotos(page);
+    await fotosCentradasSemMoldura(page);
   });
 });

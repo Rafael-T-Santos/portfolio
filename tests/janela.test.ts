@@ -46,6 +46,19 @@ test('mídia de notebook fica numa moldura de notebook, com a base', () => {
   expect(html).not.toContain('moldura-celular');
 });
 
+test('mídia "foto" vai sem moldura de aparelho: nem câmera nem base', () => {
+  const html = montarJanela({
+    ...exemplo,
+    midia: [
+      { src: '/midia/exemplo/placa.png', alt: 'Foto da placa', tela: 'foto' },
+      { src: '/midia/exemplo/placa.mp4', alt: 'Placa animando', tela: 'foto' },
+    ],
+  });
+  expect(html).toMatch(/<div class="moldura moldura-foto"><img[^>]+alt="Foto da placa"[^>]*><\/div>/);
+  expect(html).toMatch(/<div class="moldura moldura-foto"><video[^>]+aria-label="Placa animando"/);
+  expect(html).not.toMatch(/moldura-(celular|notebook|tela|camera|base)/);
+});
+
 test('as peças da moldura são decorativas (aria-hidden)', () => {
   const html = montarJanela({
     ...exemplo,

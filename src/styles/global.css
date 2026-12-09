@@ -179,6 +179,7 @@ body {
 }
 
 /* Cada print ou vídeo vai numa moldura desenhada em CSS: celular ou notebook.
+   Fotos do aparelho ('foto') vão sem moldura, centralizadas, com sombra leve.
    Celulares ficam lado a lado quando cabem; o notebook ocupa a linha inteira. */
 .janela-midia {
   display: flex;
@@ -286,6 +287,24 @@ body {
   translate: -50% 0;
   border-radius: 0 0 6px 6px;
   background: #8d8779;
+}
+
+/* foto: sem moldura, a própria imagem com cantos arredondados e sombra suave */
+.moldura-foto {
+  flex: 1 1 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* largura e altura limitadas sem distorcer: a sombra e os cantos seguem a imagem */
+.moldura-foto img,
+.moldura-foto video {
+  width: auto;
+  max-width: min(100%, 640px);
+  max-height: 70vh;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
 }
 
 .janela-descricao {

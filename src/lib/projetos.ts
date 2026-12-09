@@ -2,8 +2,11 @@ const LOCAIS = ['mesa', 'gaveta', 'experimentos'] as const;
 
 export type Local = (typeof LOCAIS)[number];
 
-/** Em que aparelho a tela foi feita: decide a moldura (celular ou notebook) na janela. */
-const TELAS = ['celular', 'notebook'] as const;
+/**
+ * Como a mídia aparece na janela: dentro de uma moldura de celular ou de notebook,
+ * ou 'foto', sem moldura, para fotos (ou renders) do próprio aparelho.
+ */
+const TELAS = ['celular', 'notebook', 'foto'] as const;
 
 export type Tela = (typeof TELAS)[number];
 
