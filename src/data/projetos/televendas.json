@@ -5,5 +5,31 @@
   "local": "gaveta",
   "ordem": 4,
   "privado": true,
-  "midia": []
+  "midia": [
+    {
+      "src": "/midia/televendas/tv-lista-ficha.png",
+      "tela": "notebook",
+      "alt": "Workspace do televendas: à esquerda a carteira da operadora com selos de retorno, último contato e cliente em ligação com outro colega; no centro a ficha do cliente com telefones, última compra, produtos que ele parou de comprar e a campanha da semana."
+    },
+    {
+      "src": "/midia/televendas/tv-registrar-ligacao.mp4",
+      "tela": "notebook",
+      "alt": "Vídeo curto: a operadora abre um cliente, inicia a ligação, marca atendeu e orçamento, anota com quem falou e salva; o cliente fica destacado na lista com o contato de hoje."
+    },
+    {
+      "src": "/midia/televendas/tv-registro-ligacao.png",
+      "tela": "notebook",
+      "alt": "Registro de uma ligação em andamento: cronômetro, número discado, resultado \"atendeu\" e desfecho \"venda\" marcados, com o cliente reservado para a operadora."
+    },
+    {
+      "src": "/midia/televendas/tv-ficha-compras.png",
+      "tela": "notebook",
+      "alt": "Ficha do cliente na aba Compras: resumo de notas, total e ticket médio, gráfico de colunas com o valor comprado em cada mês e a lista das últimas notas."
+    },
+    {
+      "src": "/midia/televendas/tv-gerencia-ao-vivo.png",
+      "tela": "notebook",
+      "alt": "Painel da gerência ao vivo: totais do dia (em ligação, ligações, recebidas, vendas e orçamentos) e uma linha por operador mostrando quem está em ligação, quem está livre e quem está parado."
+    }
+  ]
 }
