@@ -8,7 +8,7 @@ const cadeado =
 
 function midia({ src, alt }: Projeto['midia'][number]): string {
   if (/\.mp4$/i.test(src)) {
-    return `<video src="${esc(src)}" aria-label="${esc(alt)}" autoplay muted loop playsinline controls preload="metadata"></video>`;
+    return `<video src="${esc(src)}" aria-label="${esc(alt)}" muted loop playsinline controls preload="metadata"></video>`;
   }
   return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 }
@@ -35,4 +35,15 @@ export function montarJanela(p: Projeto): string {
   if (links.length) partes.push(`<p class="janela-links">${links.join('')}</p>`);
 
   return partes.join('');
+}
+
+/**
+ * Começa os vídeos da janela sozinhos, exceto para quem prefere menos movimento:
+ * nesse caso ficam parados e o usuário aperta play nos controles.
+ */
+export function iniciarVideos(raiz: ParentNode, reduzirMovimento: boolean): void {
+  if (reduzirMovimento) return;
+  raiz.querySelectorAll('video').forEach((v) => {
+    v.play?.()?.catch?.(() => {});
+  });
 }

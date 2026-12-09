@@ -1,6 +1,6 @@
 // A janela do projeto segue o location.hash: "#rabisco" abre, sem hash fecha.
 // Assim o botão "voltar" do navegador fecha a janela em vez de sair do site.
-import { montarJanela } from '../lib/janela-conteudo';
+import { iniciarVideos, montarJanela } from '../lib/janela-conteudo';
 import type { Projeto } from '../lib/projetos';
 
 const dialogo = document.getElementById('janela') as HTMLDialogElement;
@@ -27,6 +27,7 @@ export function abrir(id: string): void {
   corpo.innerHTML = montarJanela(p);
   corpo.scrollTop = 0;
   if (!dialogo.open) dialogo.showModal();
+  iniciarVideos(corpo, matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
 export function fechar(): void {

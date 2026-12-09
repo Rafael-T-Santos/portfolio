@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { montarJanela } from '../src/lib/janela-conteudo';
+import { iniciarVideos, montarJanela } from '../src/lib/janela-conteudo';
 import type { Projeto } from '../src/lib/projetos';
 
 const exemplo: Projeto = {
@@ -65,4 +65,19 @@ test('escapa o texto', () => {
   const html = montarJanela({ ...exemplo, nome: '<b>x</b>', descricao: 'a & "b"' });
   expect(html).toContain('&lt;b&gt;x&lt;/b&gt;');
   expect(html).toContain('a &amp; &quot;b&quot;');
+});
+
+test('vídeo não tem autoplay no HTML (começa por iniciarVideos)', () => {
+  const html = montarJanela({ ...exemplo, midia: [{ src: '/midia/exemplo/uso.mp4', alt: 'Usando o app' }] });
+  expect(html).not.toMatch(/autoplay/);
+  expect(html).toMatch(/<video[^>]* muted [^>]*loop [^>]*playsinline [^>]*controls/);
+});
+
+test('iniciarVideos toca os vídeos, exceto com prefers-reduced-motion', () => {
+  const tocou: string[] = [];
+  const raiz = { querySelectorAll: () => [{ play: () => (tocou.push('v'), Promise.resolve()) }] } as unknown as ParentNode;
+  iniciarVideos(raiz, true);
+  expect(tocou).toEqual([]);
+  iniciarVideos(raiz, false);
+  expect(tocou).toEqual(['v']);
 });
