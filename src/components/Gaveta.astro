@@ -12,7 +12,7 @@ const compartimentos = [
     <span class="gaveta-etiqueta">Gaveta: mais projetos</span>
   </summary>
   <div class="gaveta-dentro">
-    {compartimentos.map(({ id, titulo, projetos }) => (
+    {compartimentos.filter(({ projetos }) => projetos.length > 0).map(({ id, titulo, projetos }) => (
       <section class={id} aria-labelledby={id}>
         <h2 id={id}>{titulo}</h2>
         <ul>

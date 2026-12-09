@@ -6,16 +6,16 @@ test('fechada ao carregar', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator(gaveta)).not.toHaveAttribute('open');
   await expect(page.locator(`${gaveta} summary`)).toBeVisible();
-  await expect(page.locator(`${gaveta} [data-projeto="food-secreto"]`)).toBeHidden();
+  await expect(page.locator(`${gaveta} [data-projeto="simple-super-doc"]`)).toBeHidden();
 });
 
-test('ao abrir, 7 projetos e "Experimentos" com 1', async ({ page }) => {
+test('ao abrir, 5 projetos e sem a seção "Experimentos" (vazia)', async ({ page }) => {
   await page.goto('/');
   await page.locator(`${gaveta} summary`).click();
   const projetos = page.getByRole('region', { name: 'Mais projetos' }).getByRole('link');
   const experimentos = page.getByRole('region', { name: 'Experimentos' }).getByRole('link');
-  await expect(projetos).toHaveCount(7);
-  await expect(experimentos).toHaveCount(1);
+  await expect(projetos).toHaveCount(5);
+  await expect(experimentos).toHaveCount(0);
   for (const link of [...(await projetos.all()), ...(await experimentos.all())]) {
     const id = await link.getAttribute('data-projeto');
     await expect(link).toHaveAttribute('href', `#${id}`);
@@ -25,15 +25,15 @@ test('ao abrir, 7 projetos e "Experimentos" com 1', async ({ page }) => {
   }
 });
 
-test('clicar em food-secreto abre a janela e a gaveta continua aberta', async ({ page }) => {
+test('clicar em simple-super-doc abre a janela e a gaveta continua aberta', async ({ page }) => {
   await page.goto('/');
   await page.locator(`${gaveta} summary`).click();
-  await page.locator('[data-projeto="food-secreto"]').click();
-  await expect(page.locator('#janela')).toContainText('FoodSecreto');
+  await page.locator('[data-projeto="simple-super-doc"]').click();
+  await expect(page.locator('#janela')).toContainText('simple-super-doc');
   await page.keyboard.press('Escape');
   await expect(page.locator('#janela')).toBeHidden();
   await expect(page.locator(gaveta)).toHaveAttribute('open');
-  await expect(page.locator('[data-projeto="food-secreto"]')).toBeFocused();
+  await expect(page.locator('[data-projeto="simple-super-doc"]')).toBeFocused();
 });
 
 test('só com teclado: Tab até o puxador, Enter abre, Tab e Enter abrem o projeto', async ({ page }) => {

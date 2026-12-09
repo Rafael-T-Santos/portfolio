@@ -71,7 +71,7 @@ test('a gaveta vem depois dos objetos, presa na mesa, com alvos de 44px', async 
 
   await page.locator('#gaveta summary').click();
   const links = page.locator('#gaveta [data-projeto]');
-  await expect(links).toHaveCount(8);
+  await expect(links).toHaveCount(5);
   for (const link of await links.all()) {
     const c = (await link.boundingBox())!;
     expect(c.height).toBeGreaterThanOrEqual(44);

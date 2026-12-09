@@ -13,16 +13,15 @@ const exemplo = {
 
 test('quantidades por local', () => {
   expect(porLocal('mesa')).toHaveLength(6);
-  expect(porLocal('gaveta')).toHaveLength(7);
-  expect(porLocal('experimentos')).toHaveLength(1);
+  expect(porLocal('gaveta')).toHaveLength(5);
+  expect(porLocal('experimentos')).toHaveLength(0);
 });
 
 test('ids na ordem de cada local', () => {
   expect(carregarProjetos().map((p) => p.id)).toEqual([
     'api-murder', 'rabisco', 'telinha', 'terminus', 'pix', 'caloricio',
-    'simple-super-doc', 'food-secreto', 'check-my-load', 'televendas', 'cobranca',
-    'catalogo-pessoal', 'pigmento-pulse',
-    'caloricio-no-jogo',
+    'simple-super-doc', 'check-my-load', 'televendas', 'cobranca',
+    'pigmento-pulse',
   ]);
 });
 

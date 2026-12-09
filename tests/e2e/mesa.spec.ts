@@ -76,12 +76,6 @@ test('/#nao-existe mostra a mesa, sem janela e sem erro', async ({ page }) => {
   expect(erros).toEqual([]);
 });
 
-test('projeto sem mídia abre sem <img>', async ({ page }) => {
-  await page.goto('/#food-secreto');
-  await expect(page.locator(janela)).toBeVisible();
-  await expect(page.locator(`${janela} img`)).toHaveCount(0);
-});
-
 test('nenhuma requisição para /midia/ antes de abrir', async ({ page }) => {
   const midia: string[] = [];
   page.on('request', (r) => r.url().includes('/midia/') && midia.push(r.url()));
