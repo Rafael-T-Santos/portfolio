@@ -409,6 +409,81 @@ body {
   background: #fbe3ae;
 }
 
+/* ---------- papelzinho: quem sou ---------- */
+
+/* mesma conta da gaveta: --u é 1 unidade do viewBox; o papel está em (1395, 712) */
+.papelzinho {
+  --h: max(100svh, 520px);
+  --u: min(100cqw / 1600, var(--h) / 1000);
+  position: absolute;
+  left: calc(50cqw + (1395 - 800) * var(--u));
+  top: calc((var(--h) - 1000 * var(--u)) / 2 + 712 * var(--u));
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: max(130 * var(--u), 76px);
+  height: max(80 * var(--u), 44px);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.papelzinho span {
+  padding: 3px 7px;
+  background: #ffe36e;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  color: #3d310a;
+  font-family: 'Segoe Print', 'Comic Sans MS', cursive;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  rotate: -4deg;
+  transition: translate 0.2s;
+}
+
+.papelzinho:hover span,
+.papelzinho:focus-visible span {
+  translate: 0 -5px;
+}
+
+.papelzinho:focus-visible {
+  outline: none;
+}
+
+.papelzinho:focus-visible span {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+#quem-sou {
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+#quem-sou::backdrop {
+  background: rgba(10, 12, 16, 0.72);
+}
+
+#quem-sou h2 {
+  margin: 0 40px 10px 0;
+  font-size: 1.7rem;
+}
+
+#quem-sou p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+#quem-sou .botao {
+  overflow-wrap: anywhere;
+}
+
 /* ---------- celular: a mesa em pé ---------- */
 
 .cenario-alto {
@@ -468,12 +543,19 @@ body {
   .gaveta-dentro a {
     min-height: 44px;
   }
+
+  /* na mesa em pé o papel está em (1230, 5640), em 1600 de largura */
+  .papelzinho {
+    left: calc(1230 / 1600 * 100cqw);
+    top: calc(5640 / 1600 * 100cqw);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .obj .peca,
   .obj .sombra,
-  .obj .nome {
+  .obj .nome,
+  .papelzinho span {
     transition: none;
   }
   .vapor,

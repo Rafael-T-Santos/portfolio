@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Mesa from '../components/Mesa.astro';
+import Papelzinho from '../components/Papelzinho.astro';
 import Janela from '../components/Janela.astro';
 import { carregarProjetos } from '../lib/projetos';
 
@@ -18,9 +19,10 @@ const projetos = carregarProjetos();
     <main class="cena">
       <header class="cabecalho">
         <h1>Rafael Toshiba</h1>
-        <p>Esta é a minha bancada. Cada objeto é um projeto: passe o mouse ou use Tab, e clique para abrir.</p>
+        <p>Esta é a minha bancada. Cada objeto é um projeto: escolha um para abrir.</p>
       </header>
       <Mesa />
+      <Papelzinho />
     </main>
     <Janela projetos={projetos} />
   </body>

@@ -1,0 +1,21 @@
+---
+import contato from '../data/contato.json';
+---
+<!-- botão por cima do papelzinho desenhado na mesa; popover nativo, abre sem JavaScript -->
+<button class="papelzinho" type="button" popovertarget="quem-sou">
+  <span>Quem sou</span>
+</button>
+<div id="quem-sou" popover role="dialog" aria-labelledby="quem-sou-titulo">
+  <div class="janela-papel">
+    <button class="janela-x" type="button" popovertarget="quem-sou" popovertargetaction="hide" aria-label="Fechar" autofocus>×</button>
+    <h2 id="quem-sou-titulo">Quem sou</h2>
+    <p>
+      Sou o Rafael. Construo automações, integrações entre sistemas e agentes de IA.
+      Também faço jogos e geringonças, como os que estão nesta bancada.
+    </p>
+    <div class="janela-links">
+      <a class="botao botao-principal" href={`mailto:${contato.email}`}>{contato.email}</a>
+      <a class="botao" href={contato.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</div>
