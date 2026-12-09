@@ -59,3 +59,12 @@ test('o puxador fica sob o tampo', async ({ page }) => {
   expect(caixa.y).toBeLessThan(820 * 0.9);
   expect(Math.abs(caixa.x + caixa.width / 2 - 720)).toBeLessThan(10);
 });
+
+test('link direto para projeto da gaveta fechada: Esc abre a gaveta e foca o link', async ({ page }) => {
+  await page.goto('/#simple-super-doc');
+  await expect(page.locator('#janela')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#janela')).toBeHidden();
+  await expect(page.locator(gaveta)).toHaveAttribute('open');
+  await expect(page.locator('[data-projeto="simple-super-doc"]')).toBeFocused();
+});

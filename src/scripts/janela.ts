@@ -38,7 +38,13 @@ dialogo.addEventListener('close', () => {
   corpo.innerHTML = ''; // para vídeos e libera a mídia
   const id = aberto;
   aberto = null;
-  if (id) document.querySelector<HTMLElement | SVGElement>(`[data-projeto="${CSS.escape(id)}"]`)?.focus();
+  if (id) {
+    const alvo = document.querySelector<HTMLElement | SVGElement>(`[data-projeto="${CSS.escape(id)}"]`);
+    // link da gaveta fechada (abriu por link direto): abre a gaveta, senão o foco não pega
+    const gaveta = alvo?.closest('details');
+    if (gaveta && !gaveta.open) gaveta.open = true;
+    alvo?.focus();
+  }
   // fechou por Escape ou botão: tira o hash do endereço
   if (projetos.has(idDoHash())) {
     if (noHistorico) history.back();
