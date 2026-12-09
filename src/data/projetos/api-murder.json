@@ -5,6 +5,32 @@
   "local": "mesa",
   "ordem": 1,
   "privado": true,
-  "midia": [],
+  "midia": [
+    {
+      "src": "/midia/api-murder/api-murder-balcao.png",
+      "tela": "notebook",
+      "alt": "Ficha de requisição do balcão da delegacia, em papel antigo: método GET, endereço /api/v1/cases/1 e a aba Headers com o distintivo do detetive, ao lado do carimbo PROTOCOLAR."
+    },
+    {
+      "src": "/midia/api-murder/api-murder-requisicao.mp4",
+      "tela": "notebook",
+      "alt": "Vídeo: o endereço /api/v1/cases/1 é digitado na ficha, o pedido é protocolado e o cupom de resposta aparece com status 200 OK e o JSON do caso."
+    },
+    {
+      "src": "/midia/api-murder/api-murder-casos.png",
+      "tela": "notebook",
+      "alt": "Cupom de resposta com o JSON da lista de casos: O Doce Amargo da Padaria Estrela (1.1) e O Sino de São Benedito (1.2), ambos abertos, e abaixo o mesmo pedido escrito em curl."
+    },
+    {
+      "src": "/midia/api-murder/api-murder-resposta.png",
+      "tela": "notebook",
+      "alt": "Cupom com a abertura do Caso 1.1 em JSON: resumo do crime, os conceitos que o caso ensina (métodos HTTP, headers, query params) e por onde começar."
+    },
+    {
+      "src": "/midia/api-murder/api-murder-erro-401.png",
+      "tela": "notebook",
+      "alt": "Resposta 401 Unauthorized em destaque amarelo: a própria API explica, dentro da história, que faltou o header X-Detective-Key e como criar um distintivo."
+    }
+  ],
   "testar": "https://api-murder.rafaeltoshiba.com.br"
 }

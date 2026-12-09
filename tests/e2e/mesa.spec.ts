@@ -78,7 +78,7 @@ test('/#nao-existe mostra a mesa, sem janela e sem erro', async ({ page }) => {
 
 test('projeto sem mídia abre sem <img>', async ({ page }) => {
   await page.goto('/');
-  await page.locator('[data-projeto="api-murder"]').click();
+  await page.locator('[data-projeto="caloricio"]').click();
   await expect(page.locator(janela)).toBeVisible();
   await expect(page.locator(`${janela} img`)).toHaveCount(0);
 });

@@ -99,6 +99,14 @@ test('Pigmento Pulse: cinco mídias em moldura de notebook, com alt', async ({ p
   for (const img of await janela.locator('.moldura img').all()) await expect(img).toHaveAttribute('alt', /.+/);
 });
 
+test('API Murder: cinco mídias em moldura de notebook, com alt', async ({ page }) => {
+  const janela = await abrirComMidia(page, 'api-murder');
+  await expect(janela.locator('.moldura-notebook')).toHaveCount(5);
+  await expect(janela.locator('.moldura-celular')).toHaveCount(0);
+  await expect(janela.locator('.moldura-notebook video')).toHaveCount(1);
+  for (const img of await janela.locator('.moldura img').all()) await expect(img).toHaveAttribute('alt', /.+/);
+});
+
 test('Check My Load a 1440: celulares lado a lado, em pé', async ({ page }) => {
   const janela = await abrirComMidia(page, 'check-my-load');
   const [a, b] = await janela.locator('.moldura-celular').all();
