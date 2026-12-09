@@ -1,11 +1,52 @@
 {
   "id": "simple-super-doc",
   "nome": "simple-super-doc",
-  "descricao": "Biblioteca em TypeScript que lê um arquivo .docx no navegador, transforma em um modelo tipado e desenha o documento em HTML. Nada é enviado a servidor: tudo acontece na máquina de quem abre o arquivo.",
+  "descricao": "Módulo npm em TypeScript (npm i simple-super-doc) que lê um arquivo .docx no navegador, transforma em um modelo tipado e desenha o documento em HTML. Nada é enviado a servidor: tudo acontece na máquina de quem abre o arquivo.",
   "local": "gaveta",
   "ordem": 1,
   "privado": false,
-  "midia": [],
+  "midia": [
+    {
+      "src": "/midia/simple-super-doc/ssd-npm.png",
+      "tela": "notebook",
+      "alt": "Página do pacote simple-super-doc no npm, versão 0.15.1, com o comando npm i simple-super-doc e o link do repositório."
+    },
+    {
+      "src": "/midia/simple-super-doc/ssd-uso.mp4",
+      "tela": "notebook",
+      "alt": "Vídeo curto: um arquivo .docx é solto na demo e aparece renderizado, com títulos, lista, tabela e imagem."
+    },
+    {
+      "src": "/midia/simple-super-doc/ssd-inicio.png",
+      "tela": "notebook",
+      "alt": "Demo do simple-super-doc vazia, com a área para soltar um arquivo .docx."
+    },
+    {
+      "src": "/midia/simple-super-doc/ssd-documento.png",
+      "tela": "notebook",
+      "alt": "Proposta de reforma de uma padaria fictícia renderizada pela demo: cabeçalho, imagem, títulos numerados, texto em negrito e sublinhado, e lista com subitens."
+    },
+    {
+      "src": "/midia/simple-super-doc/ssd-tabela.png",
+      "tela": "notebook",
+      "alt": "Tabela de cronograma e custos do documento de exemplo, renderizada com cabeçalho colorido e valores alinhados à direita."
+    },
+    {
+      "src": "/midia/simple-super-doc/ssd-revisoes.png",
+      "tela": "notebook",
+      "alt": "O mesmo documento com as alterações rastreadas visíveis, mostrando trechos inseridos e removidos."
+    },
+    {
+      "src": "/midia/simple-super-doc/ssd-ir.png",
+      "tela": "notebook",
+      "alt": "Modo que mostra o modelo tipado (DocxDocument) gerado a partir do arquivo, em vez do documento desenhado."
+    },
+    {
+      "src": "/midia/simple-super-doc/ssd-erro.png",
+      "tela": "notebook",
+      "alt": "Mensagem de erro da demo ao receber um arquivo que não é um .docx válido."
+    }
+  ],
   "testar": "https://rafael-t-santos.github.io/simple-super-doc/",
   "codigo": "https://github.com/Rafael-T-Santos/simple-super-doc"
 }

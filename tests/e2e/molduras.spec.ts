@@ -304,3 +304,9 @@ test('Caloricio: notebook, foto e celular sem rolagem lateral', async ({ page })
   await expect(janela.locator('.moldura')).toHaveCount(8);
   await semRolagemLateral(page);
 });
+
+test('Simple Super Doc: oito mídias em moldura de notebook, sem rolagem lateral', async ({ page }) => {
+  const janela = await abrirComMidia(page, 'simple-super-doc');
+  await expect(janela.locator('.moldura-notebook')).toHaveCount(8);
+  await semRolagemLateral(page);
+});
