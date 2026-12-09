@@ -77,8 +77,7 @@ test('/#nao-existe mostra a mesa, sem janela e sem erro', async ({ page }) => {
 });
 
 test('projeto sem mídia abre sem <img>', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('[data-projeto="caloricio"]').click();
+  await page.goto('/#food-secreto');
   await expect(page.locator(janela)).toBeVisible();
   await expect(page.locator(`${janela} img`)).toHaveCount(0);
 });

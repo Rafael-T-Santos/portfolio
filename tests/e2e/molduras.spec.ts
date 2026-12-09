@@ -298,3 +298,9 @@ test('Rabisco: notebook e celular em molduras sem rolagem lateral', async ({ pag
   await expect(janela.locator('.moldura')).toHaveCount(8);
   await semRolagemLateral(page);
 });
+
+test('Caloricio: notebook, foto e celular sem rolagem lateral', async ({ page }) => {
+  const janela = await abrirComMidia(page, 'caloricio');
+  await expect(janela.locator('.moldura')).toHaveCount(8);
+  await semRolagemLateral(page);
+});

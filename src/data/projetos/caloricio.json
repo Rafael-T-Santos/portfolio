@@ -5,7 +5,48 @@
   "local": "mesa",
   "ordem": 6,
   "privado": false,
-  "midia": [],
+  "midia": [
+    {
+      "src": "/midia/caloricio/caloricio-formulario.mp4",
+      "tela": "notebook",
+      "alt": "Vídeo curto: preenchendo o formulário do Caloricio, escolhendo uma atividade e vendo o mascote reagir até ficar desconfiado."
+    },
+    {
+      "src": "/midia/caloricio/caloricio-inicio.png",
+      "tela": "notebook",
+      "alt": "Tela inicial do Caloricio com o mascote e o formulário de sexo, idade, peso e altura."
+    },
+    {
+      "src": "/midia/caloricio/caloricio-seletor-categorias.png",
+      "tela": "notebook",
+      "alt": "Primeira etapa do seletor de exercício: a lista de categorias de atividade."
+    },
+    {
+      "src": "/midia/caloricio/caloricio-seletor-exercicios.png",
+      "tela": "notebook",
+      "alt": "Segunda etapa do seletor: os exercícios da categoria escolhida."
+    },
+    {
+      "src": "/midia/caloricio/caloricio-resultado.png",
+      "tela": "notebook",
+      "alt": "Resultado de 505 kcal para 45 minutos de corrida moderada, com o mascote de bandana e botão Compartilhar imagem."
+    },
+    {
+      "src": "/midia/caloricio/caloricio-desconfiado.png",
+      "tela": "notebook",
+      "alt": "Mascote desconfiado com a pergunta \"mais de 180 minutos de Corrida? Tem certeza disso?\" e o resultado de 2.693 kcal."
+    },
+    {
+      "src": "/midia/caloricio/caloricio-cartao.png",
+      "tela": "foto",
+      "alt": "Cartão exportado para compartilhar, com o mascote, as calorias queimadas, a atividade e a data."
+    },
+    {
+      "src": "/midia/caloricio/caloricio-celular-resultado.png",
+      "tela": "celular",
+      "alt": "Resultado do Caloricio no celular, com o mascote, as calorias e o botão Compartilhar imagem."
+    }
+  ],
   "testar": "https://caloricio.rafaeltoshiba.com.br",
   "codigo": "https://github.com/Rafael-T-Santos/caloricio"
 }
