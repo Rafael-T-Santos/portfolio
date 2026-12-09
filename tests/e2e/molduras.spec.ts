@@ -198,3 +198,72 @@ test.describe('foto no celular (360x740)', () => {
     await fotosCentradasSemMoldura(page);
   });
 });
+
+// Moldura de tablet deitado, testada como a 'foto': troca o conteúdo da janela pelo HTML
+// que o site geraria, com mídias que já existem (duas largas e um vídeo).
+const comTablet: Projeto = {
+  id: 'tablets',
+  nome: 'Tablets',
+  descricao: 'Teste de moldura de tablet.',
+  local: 'mesa',
+  ordem: 1,
+  privado: false,
+  midia: [
+    { src: '/midia/pix/pix-lista.png', alt: 'Tela larga', tela: 'tablet' },
+    { src: '/midia/pix/pix-vazio.png', alt: 'Outra tela larga', tela: 'tablet' },
+    { src: '/midia/pix/pix-novo-chegando.mp4', alt: 'Vídeo no tablet', tela: 'tablet' },
+  ],
+};
+
+async function abrirComTablet(page: Page) {
+  await abrirComMidia(page, 'pix');
+  await page.locator('#janela .janela-corpo').evaluate((el, html) => (el.innerHTML = html), montarJanela(comTablet));
+  return esperarMidia(page);
+}
+
+async function tabletsDeitados(page: Page, total: number) {
+  const janela = page.locator('#janela');
+  await expect(janela.locator('.moldura-tablet')).toHaveCount(total);
+  await expect(janela.locator('.moldura-celular, .moldura-notebook, .moldura-foto, .moldura-base')).toHaveCount(0);
+  await expect(janela.locator('.moldura-tablet .moldura-camera')).toHaveCount(total);
+  for (const c of await janela.locator('.moldura-tablet .moldura-camera').all()) await expect(c).toHaveAttribute('aria-hidden', 'true');
+  for (const t of await janela.locator('.moldura-tablet .moldura-tela').all()) {
+    const caixa = (await t.boundingBox())!;
+    expect(caixa.width).toBeGreaterThan(caixa.height);
+    // borda escura e arredondada
+    const estilo = await t.evaluate((el) => getComputedStyle(el));
+    expect(parseFloat(estilo.borderTopLeftRadius)).toBeGreaterThan(0);
+    // câmera no lado curto da esquerda, centrada na altura e fora da imagem
+    const cam = (await t.locator('.moldura-camera').boundingBox())!;
+    const midia = (await t.locator('img, video').boundingBox())!;
+    expect(cam.x).toBeGreaterThanOrEqual(caixa.x);
+    expect(cam.x + cam.width).toBeLessThanOrEqual(midia.x);
+    expect(Math.abs(cam.y + cam.height / 2 - (caixa.y + caixa.height / 2))).toBeLessThan(2);
+  }
+  // sem distorcer: a proporção da caixa é a da mídia
+  for (const m of await janela.locator('.moldura-tablet img, .moldura-tablet video').all()) {
+    const c = (await m.boundingBox())!;
+    const proporcao = await m.evaluate((el) =>
+      el instanceof HTMLImageElement ? el.naturalWidth / el.naturalHeight : (el as HTMLVideoElement).videoWidth / (el as HTMLVideoElement).videoHeight,
+    );
+    expect(Math.abs(c.width / c.height - proporcao)).toBeLessThan(0.03);
+  }
+  for (const v of await janela.locator('.moldura-tablet video').all()) {
+    for (const attr of ['muted', 'loop', 'playsinline', 'controls']) await expect(v).toHaveAttribute(attr, '');
+  }
+  await semRolagemLateral(page);
+}
+
+test('tablet: deitado, câmera à esquerda, sem distorcer e sem rolagem a 1440x900', async ({ page }) => {
+  await abrirComTablet(page);
+  await tabletsDeitados(page, 3);
+});
+
+test.describe('tablet no celular (360x740)', () => {
+  test.use({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
+
+  test('tablet: deitado e sem rolagem lateral', async ({ page }) => {
+    await abrirComTablet(page);
+    await tabletsDeitados(page, 3);
+  });
+});

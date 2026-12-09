@@ -59,16 +59,30 @@ test('mídia "foto" vai sem moldura de aparelho: nem câmera nem base', () => {
   expect(html).not.toMatch(/moldura-(celular|notebook|tela|camera|base)/);
 });
 
+test('mídia de tablet fica numa moldura de tablet, com câmera e sem base', () => {
+  const html = montarJanela({
+    ...exemplo,
+    midia: [
+      { src: '/midia/exemplo/tablet.png', alt: 'Tela do tablet', tela: 'tablet' },
+      { src: '/midia/exemplo/tablet.mp4', alt: 'Tablet em uso', tela: 'tablet' },
+    ],
+  });
+  expect(html).toMatch(/<div class="moldura moldura-tablet"><div class="moldura-tela"><span class="moldura-camera" aria-hidden="true"><\/span><img[^>]+alt="Tela do tablet"/);
+  expect(html).toMatch(/<div class="moldura moldura-tablet">.*<video[^>]+aria-label="Tablet em uso"[^>]+muted loop playsinline controls/s);
+  expect(html).not.toMatch(/moldura-(celular|notebook|foto|base)/);
+});
+
 test('as peças da moldura são decorativas (aria-hidden)', () => {
   const html = montarJanela({
     ...exemplo,
     midia: [
       { src: '/midia/exemplo/a.png', alt: 'A', tela: 'celular' },
       { src: '/midia/exemplo/b.png', alt: 'B', tela: 'notebook' },
+      { src: '/midia/exemplo/c.png', alt: 'C', tela: 'tablet' },
     ],
   });
   const pecas = html.match(/<span class="moldura-[^"]+"[^>]*>/g)!;
-  expect(pecas.length).toBeGreaterThanOrEqual(2);
+  expect(pecas.length).toBeGreaterThanOrEqual(3);
   for (const peca of pecas) expect(peca).toContain('aria-hidden="true"');
   // a mídia em si continua acessível
   expect(html).not.toMatch(/<(img|video)[^>]+aria-hidden/);

@@ -178,7 +178,7 @@ body {
   font-weight: 600;
 }
 
-/* Cada print ou vídeo vai numa moldura desenhada em CSS: celular ou notebook.
+/* Cada print ou vídeo vai numa moldura desenhada em CSS: celular, notebook ou tablet.
    Fotos do aparelho ('foto') vão sem moldura, centralizadas, com sombra leve.
    Celulares ficam lado a lado quando cabem; o notebook ocupa a linha inteira. */
 .janela-midia {
@@ -287,6 +287,44 @@ body {
   translate: -50% 0;
   border-radius: 0 0 6px 6px;
   background: #8d8779;
+}
+
+/* tablet: deitado, borda escura fina e arredondada, câmera no lado curto à esquerda
+   (sem entalhe de celular). Ocupa a linha inteira, com largura máxima. */
+.moldura-tablet {
+  flex: 1 1 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.moldura-tablet .moldura-tela {
+  width: 100%;
+  max-width: 620px;
+  padding: 10px 22px;
+  border-radius: 18px;
+  background: #16171b;
+  box-shadow:
+    inset 0 0 0 2px #3a3c43,
+    0 10px 24px rgba(0, 0, 0, 0.26);
+}
+
+.moldura-tablet img,
+.moldura-tablet video {
+  border-radius: 4px;
+}
+
+.moldura-tablet .moldura-camera {
+  top: 50%;
+  left: 8px;
+  width: 6px;
+  height: 6px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: #3b3e46;
+}
+
+.moldura-tablet .moldura-camera::after {
+  content: none;
 }
 
 /* foto: sem moldura, a própria imagem com cantos arredondados e sombra suave */

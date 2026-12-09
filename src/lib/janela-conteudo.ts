@@ -12,9 +12,13 @@ function midia({ src, alt, tela }: Projeto['midia'][number]): string {
     : `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
   // Foto do aparelho: já mostra o aparelho, então vai sem moldura, só com sombra e cantos.
   if (tela === 'foto') return `<div class="moldura moldura-foto">${conteudo}</div>`;
-  // As peças da moldura (câmera do celular, base do notebook) são só desenho.
+  // As peças da moldura (câmera do celular e do tablet, base do notebook) são só desenho.
   if (tela === 'celular') {
     return `<div class="moldura moldura-celular"><div class="moldura-tela"><span class="moldura-camera" aria-hidden="true"></span>${conteudo}</div></div>`;
+  }
+  // Tablet deitado: borda fina e a câmera no lado curto, à esquerda.
+  if (tela === 'tablet') {
+    return `<div class="moldura moldura-tablet"><div class="moldura-tela"><span class="moldura-camera" aria-hidden="true"></span>${conteudo}</div></div>`;
   }
   return `<div class="moldura moldura-notebook"><div class="moldura-tela">${conteudo}</div><span class="moldura-base" aria-hidden="true"></span></div>`;
 }
