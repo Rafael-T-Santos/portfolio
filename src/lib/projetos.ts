@@ -2,6 +2,17 @@ const LOCAIS = ['mesa', 'gaveta', 'experimentos'] as const;
 
 export type Local = (typeof LOCAIS)[number];
 
+/** Em que aparelho a tela foi feita: decide a moldura (celular ou notebook) na janela. */
+const TELAS = ['celular', 'notebook'] as const;
+
+export type Tela = (typeof TELAS)[number];
+
+export interface Midia {
+  src: string;
+  alt: string;
+  tela: Tela;
+}
+
 export interface Projeto {
   id: string;
   nome: string;
@@ -9,7 +20,7 @@ export interface Projeto {
   local: Local;
   ordem: number;
   privado: boolean;
-  midia: { src: string; alt: string }[];
+  midia: Midia[];
   testar?: string;
   codigo?: string;
   credito?: string;
@@ -29,6 +40,7 @@ export function validar(p: unknown): Projeto {
   exigir(Number.isInteger(d.ordem), 'ordem');
   exigir(typeof d.privado === 'boolean', 'privado');
   exigir(Array.isArray(d.midia) && d.midia.every((m) => texto(m?.src) && texto(m?.alt)), 'midia');
+  d.midia.forEach((m: Record<string, unknown>, i: number) => exigir(TELAS.includes(m.tela as Tela), `midia[${i}].tela`));
   for (const campo of ['testar', 'codigo']) exigir(d[campo] === undefined || link(d[campo]), campo);
   exigir(d.credito === undefined || texto(d.credito), 'credito');
   // privado = o código não é público, então não pode haver link para ele

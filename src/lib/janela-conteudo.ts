@@ -6,11 +6,15 @@ const esc = (s: string) =>
 const cadeado =
   '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>';
 
-function midia({ src, alt }: Projeto['midia'][number]): string {
-  if (/\.mp4$/i.test(src)) {
-    return `<video src="${esc(src)}" aria-label="${esc(alt)}" muted loop playsinline controls preload="metadata"></video>`;
+function midia({ src, alt, tela }: Projeto['midia'][number]): string {
+  const conteudo = /\.mp4$/i.test(src)
+    ? `<video src="${esc(src)}" aria-label="${esc(alt)}" muted loop playsinline controls preload="metadata"></video>`
+    : `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+  // As peças da moldura (câmera do celular, base do notebook) são só desenho.
+  if (tela === 'celular') {
+    return `<div class="moldura moldura-celular"><div class="moldura-tela"><span class="moldura-camera" aria-hidden="true"></span>${conteudo}</div></div>`;
   }
-  return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+  return `<div class="moldura moldura-notebook"><div class="moldura-tela">${conteudo}</div><span class="moldura-base" aria-hidden="true"></span></div>`;
 }
 
 /** HTML do conteúdo da janela. Só é inserido ao abrir, então a mídia só carrega aí. */

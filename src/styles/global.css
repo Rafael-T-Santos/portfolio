@@ -178,19 +178,114 @@ body {
   font-weight: 600;
 }
 
+/* Cada print ou vídeo vai numa moldura desenhada em CSS: celular ou notebook.
+   Celulares ficam lado a lado quando cabem; o notebook ocupa a linha inteira. */
 .janela-midia {
-  display: grid;
-  gap: 10px;
-  margin: 4px 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px 16px;
+  margin: 4px 0 18px;
 }
 
-.janela-midia img,
-.janela-midia video {
+.moldura {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.moldura-tela {
+  position: relative;
+  background: #111214;
+}
+
+.moldura img,
+.moldura video {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
-  background: #e6e0d0;
+  background: #2a2c31;
+}
+
+/* celular: em pé, borda escura arredondada, câmera no alto */
+.moldura-celular {
+  flex: 0 1 220px;
+}
+
+.moldura-celular .moldura-tela {
+  padding: 24px 8px;
+  border-radius: 30px;
+  background: #16171b;
+  box-shadow:
+    inset 0 0 0 2px #3a3c43,
+    0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.moldura-celular img,
+.moldura-celular video {
+  border-radius: 6px;
+}
+
+.moldura-camera {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 46px;
+  height: 7px;
+  translate: -50% 0;
+  border-radius: 4px;
+  background: #2c2e34;
+}
+
+.moldura-camera::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2c2e34;
+}
+
+/* notebook: deitado, borda fina na tela e a base com a dobradiça embaixo */
+.moldura-notebook {
+  flex: 1 1 100%;
+}
+
+.moldura-notebook .moldura-tela {
+  width: 88%;
+  margin: 0 auto;
+  padding: 8px;
+  border-radius: 10px 10px 0 0;
+  background: #1b1c20;
+  box-shadow: inset 0 0 0 1px #3a3c43;
+}
+
+.moldura-notebook img,
+.moldura-notebook video {
+  border-radius: 2px;
+}
+
+.moldura-base {
+  position: relative;
+  display: block;
+  height: 12px;
+  border-radius: 2px 2px 12px 12px;
+  background: linear-gradient(#d7d2c6, #a9a395);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+.moldura-base::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 16%;
+  height: 5px;
+  translate: -50% 0;
+  border-radius: 0 0 6px 6px;
+  background: #8d8779;
 }
 
 .janela-descricao {

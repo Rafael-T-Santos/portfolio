@@ -5,5 +5,31 @@
   "local": "gaveta",
   "ordem": 3,
   "privado": true,
-  "midia": []
+  "midia": [
+    {
+      "src": "/midia/check-my-load/cml-carga-marcas.png",
+      "tela": "celular",
+      "alt": "Conferência de carga no celular: a carga 1250 dividida por marca, uma concluída em verde, uma com divergência em amarelo e outra pendente, com os botões Criar Sacola e Ver sacolas no topo."
+    },
+    {
+      "src": "/midia/check-my-load/cml-conferencia-carga.mp4",
+      "tela": "celular",
+      "alt": "Vídeo curto: o conferente digita o código de barras e a quantidade de dois produtos e cada cartão fica verde, com o contador de conferidos subindo."
+    },
+    {
+      "src": "/midia/check-my-load/cml-estoque-contagem.png",
+      "tela": "celular",
+      "alt": "Contagem de estoque no celular: lista de itens da contagem com 3 de 8 já contados em verde; o estoque do sistema não aparece para o conferente."
+    },
+    {
+      "src": "/midia/check-my-load/cml-entrada-itens.png",
+      "tela": "celular",
+      "alt": "Conferência de entrada cega: cada item mostra só a quantidade contada e se bateu (correto, em verde) ou não (divergente, em amarelo), sem a quantidade da nota fiscal."
+    },
+    {
+      "src": "/midia/check-my-load/cml-admin-entrada.png",
+      "tela": "notebook",
+      "alt": "Painel administrativo: detalhe de uma conferência de entrada com a quantidade da nota ao lado da conferida, duas divergências destacadas e aguardando liberação."
+    }
+  ]
 }

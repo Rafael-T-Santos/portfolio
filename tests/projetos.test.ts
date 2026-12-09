@@ -42,6 +42,19 @@ test('projetos da empresa são privados e sem código', () => {
   }
 });
 
+test('toda mídia diz em que tela aparece', () => {
+  for (const p of carregarProjetos()) {
+    for (const m of p.midia) expect(['celular', 'notebook'], `${p.id} ${m.src}`).toContain(m.tela);
+  }
+});
+
+test('mídia do Pix é de notebook; do Check My Load, celular e um notebook', () => {
+  const telas = (id: string) => carregarProjetos().find((p) => p.id === id)!.midia.map((m) => m.tela);
+  expect(telas('pix')).toEqual(['notebook', 'notebook', 'notebook', 'notebook']);
+  expect(telas('check-my-load').filter((t) => t === 'celular')).toHaveLength(4);
+  expect(telas('check-my-load').filter((t) => t === 'notebook')).toHaveLength(1);
+});
+
 describe('validar', () => {
   test('aceita um projeto correto', () => {
     expect(validar(exemplo)).toEqual(exemplo);
@@ -54,11 +67,24 @@ describe('validar', () => {
     ['ordem', '1'],
     ['privado', 'sim'],
     ['midia', undefined],
-    ['midia', [{ src: '/midia/x.png' }]],
+    ['midia', [{ src: '/midia/x.png', tela: 'celular' }]],
     ['testar', 'javascript:alert(1)'],
     ['codigo', ''],
     ['credito', 3],
   ])('erro cita o id e o campo %s (%j)', (campo, valor) => {
     expect(() => validar({ ...exemplo, [campo]: valor })).toThrow(new RegExp(`exemplo.*${campo}`));
+  });
+
+  test.each([undefined, 'tablet', ''])('mídia sem tela válida (%j): erro cita o id e "tela"', (tela) => {
+    const midia = [{ src: '/midia/x.png', alt: 'Tela', tela }];
+    expect(() => validar({ ...exemplo, midia })).toThrow(/exemplo.*midia\[0\]\.tela/);
+  });
+
+  test('aceita mídia de celular e de notebook', () => {
+    const midia = [
+      { src: '/midia/x.png', alt: 'Tela', tela: 'celular' },
+      { src: '/midia/y.mp4', alt: 'Vídeo', tela: 'notebook' },
+    ];
+    expect(validar({ ...exemplo, midia }).midia).toEqual(midia);
   });
 });

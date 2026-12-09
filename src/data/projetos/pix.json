@@ -8,18 +8,22 @@
   "midia": [
     {
       "src": "/midia/pix/pix-lista.png",
+      "tela": "notebook",
       "alt": "Tela do Pix Recebidos com a lista de Pix do dia: valor em destaque, nome do pagador, horário, banco e botão Conferir; os já conferidos mostram quem conferiu e quando."
     },
     {
       "src": "/midia/pix/pix-busca-valor.png",
+      "tela": "notebook",
       "alt": "Busca por valor no Pix Recebidos: ao digitar 350, o Pix de R$ 350,00 aparece primeiro, seguido de valores próximos."
     },
     {
       "src": "/midia/pix/pix-novo-chegando.mp4",
+      "tela": "notebook",
       "alt": "Vídeo curto: a contagem para a próxima consulta ao banco chega a zero e um Pix novo aparece no topo da lista, destacado em amarelo com o selo \"novo\"."
     },
     {
       "src": "/midia/pix/pix-vazio.png",
+      "tela": "notebook",
       "alt": "Pix Recebidos sem nenhum Pix no dia, com o aviso de que a lista se atualiza sozinha em alguns segundos."
     }
   ]

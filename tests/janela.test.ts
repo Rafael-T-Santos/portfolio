@@ -21,16 +21,45 @@ test('sem mídia: nenhum <img> nem <video>', () => {
 });
 
 test('imagem vira <img> com alt', () => {
-  const html = montarJanela({ ...exemplo, midia: [{ src: '/midia/exemplo/tela.png', alt: 'Tela inicial' }] });
+  const html = montarJanela({ ...exemplo, midia: [{ src: '/midia/exemplo/tela.png', alt: 'Tela inicial', tela: 'celular' }] });
   expect(html).toMatch(/<img[^>]+src="\/midia\/exemplo\/tela.png"/);
   expect(html).toMatch(/<img[^>]+alt="Tela inicial"/);
 });
 
 test('.mp4 vira <video>', () => {
-  const html = montarJanela({ ...exemplo, midia: [{ src: '/midia/exemplo/uso.mp4', alt: 'Usando o app' }] });
+  const html = montarJanela({ ...exemplo, midia: [{ src: '/midia/exemplo/uso.mp4', alt: 'Usando o app', tela: 'notebook' }] });
   expect(html).toMatch(/<video[^>]+src="\/midia\/exemplo\/uso.mp4"/);
   expect(html).toMatch(/<video[^>]+aria-label="Usando o app"/);
   expect(html).not.toMatch(/<img/);
+});
+
+test('mídia de celular fica numa moldura de celular', () => {
+  const html = montarJanela({ ...exemplo, midia: [{ src: '/midia/exemplo/tela.png', alt: 'Tela inicial', tela: 'celular' }] });
+  expect(html).toMatch(/<div class="moldura moldura-celular"[^>]*>.*<img[^>]+alt="Tela inicial".*<\/div>/s);
+  expect(html).not.toContain('moldura-notebook');
+});
+
+test('mídia de notebook fica numa moldura de notebook, com a base', () => {
+  const html = montarJanela({ ...exemplo, midia: [{ src: '/midia/exemplo/uso.mp4', alt: 'Usando o app', tela: 'notebook' }] });
+  expect(html).toMatch(/<div class="moldura moldura-notebook"[^>]*>.*<video[^>]+aria-label="Usando o app".*<\/div>/s);
+  expect(html).toMatch(/class="moldura-base"/);
+  expect(html).not.toContain('moldura-celular');
+});
+
+test('as peças da moldura são decorativas (aria-hidden)', () => {
+  const html = montarJanela({
+    ...exemplo,
+    midia: [
+      { src: '/midia/exemplo/a.png', alt: 'A', tela: 'celular' },
+      { src: '/midia/exemplo/b.png', alt: 'B', tela: 'notebook' },
+    ],
+  });
+  const pecas = html.match(/<span class="moldura-[^"]+"[^>]*>/g)!;
+  expect(pecas.length).toBeGreaterThanOrEqual(2);
+  for (const peca of pecas) expect(peca).toContain('aria-hidden="true"');
+  // a mídia em si continua acessível
+  expect(html).not.toMatch(/<(img|video)[^>]+aria-hidden/);
+  expect(html).not.toMatch(/<div class="moldura[^"]*"[^>]*aria-hidden/);
 });
 
 test('privado com "testar": selo "Código privado" e botão Testar', () => {
@@ -68,7 +97,7 @@ test('escapa o texto', () => {
 });
 
 test('vídeo não tem autoplay no HTML (começa por iniciarVideos)', () => {
-  const html = montarJanela({ ...exemplo, midia: [{ src: '/midia/exemplo/uso.mp4', alt: 'Usando o app' }] });
+  const html = montarJanela({ ...exemplo, midia: [{ src: '/midia/exemplo/uso.mp4', alt: 'Usando o app', tela: 'notebook' }] });
   expect(html).not.toMatch(/autoplay/);
   expect(html).toMatch(/<video[^>]* muted [^>]*loop [^>]*playsinline [^>]*controls/);
 });
