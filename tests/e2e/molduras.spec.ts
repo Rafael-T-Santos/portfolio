@@ -292,3 +292,9 @@ test.describe('tablet no celular (360x740)', () => {
     await tabletsDeitados(page, 3);
   });
 });
+
+test('Rabisco: notebook e celular em molduras sem rolagem lateral', async ({ page }) => {
+  const janela = await abrirComMidia(page, 'rabisco');
+  await expect(janela.locator('.moldura')).toHaveCount(8);
+  await semRolagemLateral(page);
+});

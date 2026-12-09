@@ -5,6 +5,47 @@
   "local": "mesa",
   "ordem": 2,
   "privado": true,
-  "midia": [],
+  "midia": [
+    {
+      "src": "/midia/rabisco/rabisco-desenhando.mp4",
+      "tela": "notebook",
+      "alt": "Vídeo curto: uma jogadora desenha uma casa, um gato no telhado e um sol, e pinta tudo com o balde."
+    },
+    {
+      "src": "/midia/rabisco/rabisco-inicio.png",
+      "tela": "notebook",
+      "alt": "Tela inicial do Rabisco sem Fio: apelido \"Pipa\" com avatar de capivara, máximo de 8 jogadores, ritmo Normal e a estimativa de 10 minutos e 64 passos no álbum."
+    },
+    {
+      "src": "/midia/rabisco/rabisco-saguao.png",
+      "tela": "notebook",
+      "alt": "Saguão da sala com o código em letras grandes e quatro jogadores (Pipa, a dona, Lia, Teo e Nina), cada um com seu personagem, e o botão Começar."
+    },
+    {
+      "src": "/midia/rabisco/rabisco-desenho.png",
+      "tela": "notebook",
+      "alt": "Tela de desenho com o pedido \"Um peixe de cartola\": paleta e ferramentas à esquerda e, na folha, um peixe laranja de cartola sobre fundo azul."
+    },
+    {
+      "src": "/midia/rabisco/rabisco-palpite.png",
+      "tela": "notebook",
+      "alt": "Tela de palpite: um foguete voando até a lua num céu escuro, e a resposta digitada \"Um lápis voando até a lua\"."
+    },
+    {
+      "src": "/midia/rabisco/rabisco-album.png",
+      "tela": "notebook",
+      "alt": "Fim de uma folha no álbum: o palpite \"Gato de guarda em cima da casa\" e o desenho de um gato cinza sentado no telhado num dia de sol."
+    },
+    {
+      "src": "/midia/rabisco/rabisco-album-folha.png",
+      "tela": "notebook",
+      "alt": "Folha inteira do álbum, com a corrente completa de desenhos e palpites da primeira frase até o fim."
+    },
+    {
+      "src": "/midia/rabisco/rabisco-celular-inicio.png",
+      "tela": "celular",
+      "alt": "Tela inicial do Rabisco sem Fio no celular, com apelido, avatar e opções da sala."
+    }
+  ],
   "testar": "https://rabisco.rafaeltoshiba.com.br"
 }
