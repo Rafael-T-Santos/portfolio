@@ -5,5 +5,31 @@
   "local": "mesa",
   "ordem": 4,
   "privado": true,
-  "midia": []
+  "midia": [
+    {
+      "src": "/midia/terminus/terminus-04-tablet-travado.png",
+      "tela": "tablet",
+      "alt": "Tablet travado no único app liberado, com o acesso ao painel do administrador abaixo do botão Entrar"
+    },
+    {
+      "src": "/midia/terminus/terminus-clipe-painel-entrar.mp4",
+      "tela": "tablet",
+      "alt": "Vídeo curto: a equipe digita o PIN no tablet travado e abre o painel do administrador do Terminus"
+    },
+    {
+      "src": "/midia/terminus/terminus-03-painel-administrador.png",
+      "tela": "tablet",
+      "alt": "Painel do administrador do Terminus no tablet, com opções para escolher o app principal, liberar o tablet por 30 minutos e configurar o Wi-Fi"
+    },
+    {
+      "src": "/midia/terminus/terminus-01-configuracao-inicial.png",
+      "tela": "tablet",
+      "alt": "Tela de configuração inicial do Terminus no tablet, pedindo para criar o PIN do administrador"
+    },
+    {
+      "src": "/midia/terminus/terminus-02-depuracao-usb.png",
+      "tela": "tablet",
+      "alt": "Configurações do Android com o aviso Permitir a depuração USB, passo da instalação do Terminus pelo cabo"
+    }
+  ]
 }

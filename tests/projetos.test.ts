@@ -101,3 +101,36 @@ describe('validar', () => {
     expect(validar({ ...exemplo, midia }).midia).toEqual(midia);
   });
 });
+
+// Decisão do dono: o site não cita o cliente nem a marca do tablet do Terminus.
+const MARCAS = /wiz|pearson/i;
+const textosDoProjeto = (p: { nome: string; descricao: string; credito?: string; midia: { alt: string }[] }) => [
+  p.nome,
+  p.descricao,
+  p.credito ?? '',
+  ...p.midia.map((m) => m.alt),
+];
+
+test('nenhum texto de projeto cita marca de cliente (nome, descrição, crédito, alt)', () => {
+  for (const p of carregarProjetos()) {
+    for (const t of textosDoProjeto(p)) expect(t, p.id).not.toMatch(MARCAS);
+  }
+});
+
+test('a busca de marca pega maiúsculas e o alt', () => {
+  const p = { ...exemplo, midia: [{ src: '/midia/x.png', alt: 'Tela do WIZ.tab', tela: 'tablet' as const }] };
+  expect(textosDoProjeto(p).some((t) => MARCAS.test(t))).toBe(true);
+  expect(textosDoProjeto({ ...exemplo, descricao: 'Feito para a Pearson' }).some((t) => MARCAS.test(t))).toBe(true);
+});
+
+test('Terminus: cinco mídias de tablet, começando pelo tablet travado', () => {
+  const t = carregarProjetos().find((p) => p.id === 'terminus')!;
+  expect(t.midia.map((m) => m.tela)).toEqual(Array(5).fill('tablet'));
+  expect(t.midia.map((m) => m.src.split('/').pop())).toEqual([
+    'terminus-04-tablet-travado.png',
+    'terminus-clipe-painel-entrar.mp4',
+    'terminus-03-painel-administrador.png',
+    'terminus-01-configuracao-inicial.png',
+    'terminus-02-depuracao-usb.png',
+  ]);
+});

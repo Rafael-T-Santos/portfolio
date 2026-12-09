@@ -107,6 +107,26 @@ test('API Murder: cinco mídias em moldura de notebook, com alt', async ({ page 
   for (const img of await janela.locator('.moldura img').all()) await expect(img).toHaveAttribute('alt', /.+/);
 });
 
+test('Terminus: cinco mídias em moldura de tablet, um vídeo, com alt', async ({ page }) => {
+  const janela = await abrirComMidia(page, 'terminus');
+  await expect(janela.locator('.moldura-tablet')).toHaveCount(5);
+  await expect(janela.locator('.moldura-celular, .moldura-notebook, .moldura-foto')).toHaveCount(0);
+  await expect(janela.locator('.moldura-tablet video')).toHaveCount(1);
+  await expect(janela.locator('.moldura-tablet .moldura-camera').first()).toHaveAttribute('aria-hidden', 'true');
+  await expect(janela.locator('.moldura-tablet img').first()).toHaveAttribute('alt', /Tablet travado/);
+  const video = janela.locator('.moldura-tablet video');
+  await expect(video).toHaveAttribute('aria-label', /Vídeo curto/);
+  for (const attr of ['muted', 'loop', 'playsinline', 'controls']) await expect(video).toHaveAttribute(attr, '');
+  for (const img of await janela.locator('.moldura img').all()) await expect(img).toHaveAttribute('alt', /.+/);
+  await tabletsDeitados(page, 5);
+});
+
+test('Terminus: com movimento reduzido, o vídeo fica parado', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const janela = await abrirComMidia(page, 'terminus');
+  expect(await janela.locator('.moldura-tablet video').evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+});
+
 test('Check My Load a 1440: celulares lado a lado, em pé', async ({ page }) => {
   const janela = await abrirComMidia(page, 'check-my-load');
   const [a, b] = await janela.locator('.moldura-celular').all();
@@ -118,7 +138,7 @@ test('Check My Load a 1440: celulares lado a lado, em pé', async ({ page }) => 
   expect(nb.width).toBeGreaterThan(nb.height);
 });
 
-for (const id of ['pix', 'check-my-load', 'televendas', 'cobranca', 'pigmento-pulse', 'telinha']) {
+for (const id of ['pix', 'check-my-load', 'televendas', 'cobranca', 'pigmento-pulse', 'telinha', 'terminus']) {
   test(`${id}: sem rolagem lateral a 1440x900`, async ({ page }) => {
     await abrirComMidia(page, id);
     await semRolagemLateral(page);
@@ -128,12 +148,17 @@ for (const id of ['pix', 'check-my-load', 'televendas', 'cobranca', 'pigmento-pu
 test.describe('no celular (360x740)', () => {
   test.use({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true });
 
-  for (const id of ['pix', 'check-my-load', 'televendas', 'cobranca', 'pigmento-pulse', 'telinha']) {
+  for (const id of ['pix', 'check-my-load', 'televendas', 'cobranca', 'pigmento-pulse', 'telinha', 'terminus']) {
     test(`${id}: sem rolagem lateral`, async ({ page }) => {
       await abrirComMidia(page, id);
       await semRolagemLateral(page);
     });
   }
+
+  test('Terminus: tablets deitados, sem rolagem lateral', async ({ page }) => {
+    await abrirComMidia(page, 'terminus');
+    await tabletsDeitados(page, 5);
+  });
 
   test('Check My Load: celulares um embaixo do outro', async ({ page }) => {
     const janela = await abrirComMidia(page, 'check-my-load');
