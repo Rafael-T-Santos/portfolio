@@ -5,5 +5,31 @@
   "local": "gaveta",
   "ordem": 5,
   "privado": true,
-  "midia": []
+  "midia": [
+    {
+      "src": "/midia/cobranca/cob-painel.png",
+      "tela": "notebook",
+      "alt": "Painel de cobrança da gerência: indicadores de clientes em cobrança, valor em aberto, retornos atrasados e agendados, elegíveis ao jurídico e renegociados, com a lista de clientes mostrando situação, estágio na régua de chamadas, valor em aberto e próximo retorno."
+    },
+    {
+      "src": "/midia/cobranca/cob-registrar-chamada.mp4",
+      "tela": "notebook",
+      "alt": "Vídeo curto: o operador marca dois títulos vencidos do cliente, abre o registro da chamada, agenda o retorno para sexta, escreve o resumo e salva; a chamada aparece em destaque no histórico, com os títulos avançando para a 3ª chamada."
+    },
+    {
+      "src": "/midia/cobranca/cob-visao-360.png",
+      "tela": "notebook",
+      "alt": "Visão 360° de um cliente: cadastro com contatos, limite de crédito usado, pontualidade, total em aberto e maior atraso, e o extrato de títulos com atraso, estágio da cobrança, juros e valor atualizado."
+    },
+    {
+      "src": "/midia/cobranca/cob-vendedor-aging.png",
+      "tela": "notebook",
+      "alt": "Visão da carteira vencida de todos os vendedores: indicadores no topo, gráfico de barras por faixa de atraso (de 1 a 30 dias até mais de 1 ano) e ranking dos maiores devedores."
+    },
+    {
+      "src": "/midia/cobranca/cob-titulos-vencidos.png",
+      "tela": "notebook",
+      "alt": "Lista de títulos vencidos filtrada por período, com total da carteira, atraso em dias, situação (título vencido ou cheque devolvido) e a coluna de cobrança mostrando a chamada da régua e um título reservado por outro operador."
+    }
+  ]
 }
